@@ -1,0 +1,3801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171027">
+<meta name="description" content="Discover, play, vote, explore, and support experimental game concepts.">
+<title>Majestic Delicate Jewel's Playable Game Experiments</title>
+
+<style>
+:root {
+  --bg:#100b1b;
+  --panel:#1c1430;
+  --panel2:#251a3d;
+  --purple:#9b70ff;
+  --purple2:#7446d5;
+  --text:#f5efff;
+  --muted:#b9abc9;
+  --border:#40305d;
+  --success:#55d69e;
+  --danger:#ff7185;
+  --focus:#f5c96b;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,textarea,select { font:inherit; }
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:3px;
+}
+
+.skip-link {
+  position:absolute;
+  left:12px;
+  top:-100px;
+  z-index:100;
+  padding:12px 16px;
+  background:var(--purple2);
+  color:white;
+  border-radius:8px;
+  text-decoration:none;
+}
+
+.skip-link:focus { top:12px; }
+
+header {
+  padding:25px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#281747,#120d20);
+  border-bottom:1px solid var(--border);
+}
+
+header h1 {
+  margin:0;
+  font-size:clamp(22px,4vw,34px);
+}
+
+header p {
+  color:var(--muted);
+  margin:10px 0 0;
+}
+
+.navigation-wrapper {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#171027;
+  border-bottom:1px solid var(--border);
+}
+
+nav {
+  display:flex;
+  gap:8px;
+  padding:12px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--purple2) #171027;
+  -webkit-overflow-scrolling:touch;
+}
+
+nav button {
+  flex:0 0 auto;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  padding:11px 15px;
+  border-radius:10px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+nav button.active,
+nav button[aria-selected="true"],
+nav button:hover {
+  background:var(--purple2);
+  border-color:var(--purple);
+}
+
+main {
+  width:min(1100px,94%);
+  margin:28px auto;
+  min-height:65vh;
+}
+
+.tab { display:none; }
+
+.tab.active {
+  display:block;
+  animation:tabFadeIn .18s ease-out;
+}
+
+@keyframes tabFadeIn {
+  from { opacity:0; transform:translateY(5px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:18px;
+}
+
+h2,h3 { margin-top:0; }
+p { line-height:1.6; }
+.muted { color:var(--muted); }
+
+button,.button {
+  background:var(--purple2);
+  color:white;
+  border:1px solid var(--purple);
+  border-radius:9px;
+  padding:11px 16px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+button.secondary {
+  background:var(--panel2);
+  border-color:var(--border);
+}
+
+input,textarea,select {
+  display:block;
+  width:100%;
+  margin:7px 0 15px;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#100b1b;
+  color:var(--text);
+}
+
+label {
+  display:block;
+  font-weight:600;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+
+.message {
+  display:none;
+  padding:12px;
+  border-radius:9px;
+  margin:12px 0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.message.show { display:block; }
+
+.message.error {
+  background:#421b2b;
+  color:#ffd5dc;
+  border:1px solid #a83e58;
+}
+
+.message.success {
+  background:#153d31;
+  color:#c5ffe8;
+  border:1px solid #328d6b;
+}
+
+.message.info {
+  background:#292044;
+  border:1px solid var(--border);
+}
+
+.hidden { display:none !important; }
+
+.card-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+
+.small-card {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+}
+
+.word-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:8px;
+  max-height:450px;
+  overflow:auto;
+}
+
+.word-item {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:9px;
+}
+
+.word-item strong { color:#c9aaff; }
+
+.pair-input {
+  max-width:220px;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.notice {
+  border-left:4px solid var(--purple);
+  padding:12px 15px;
+  background:#211735;
+  border-radius:5px;
+  color:var(--muted);
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  border-top:1px solid var(--border);
+}
+
+.visually-hidden {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+/* =========================================================
+   EXISTING HOME PAGE — PRESERVED
+   ========================================================= */
+
+.home-hero {
+  position:relative;
+  overflow:hidden;
+  padding:clamp(26px,5vw,52px);
+  background:radial-gradient(circle at 88% 15%,rgba(155,112,255,.24),transparent 34%),
+    linear-gradient(135deg,#2b1a49,#171027 72%);
+  border:1px solid #5a4180;
+}
+
+.home-hero::after {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  right:-75px;
+  bottom:-115px;
+  border:1px solid rgba(201,170,255,.28);
+  border-radius:50%;
+  box-shadow:0 0 0 24px rgba(155,112,255,.04),0 0 0 48px rgba(155,112,255,.03);
+  pointer-events:none;
+}
+
+.home-eyebrow {
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 10px;
+  border:1px solid #7656a8;
+  border-radius:999px;
+  color:#decaff;
+  background:rgba(116,70,213,.2);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.home-hero h2 {
+  max-width:760px;
+  margin:0 0 14px;
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.12;
+}
+
+.home-hero p {
+  max-width:690px;
+  color:#d1c4e2;
+  font-size:clamp(15px,2vw,18px);
+}
+
+.home-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:24px;
+}
+
+.home-actions button { min-width:155px; }
+.home-actions .secondary { background:#211735; }
+
+.home-section-heading {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:end;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.home-section-heading h2,
+.home-section-heading h3 { margin:0; }
+
+.home-feature-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+
+.home-feature-card {
+  display:flex;
+  flex-direction:column;
+  min-height:205px;
+  padding:19px;
+  background:linear-gradient(155deg,#281d40,#1b1430);
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+
+.home-feature-icon {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  margin-bottom:14px;
+  border-radius:12px;
+  background:#39265c;
+  color:#e0ceff;
+  font-size:21px;
+}
+
+.home-feature-card h3 { margin:0 0 8px; }
+.home-feature-card p { color:var(--muted); margin:0 0 16px; }
+.home-feature-card button { margin-top:auto; align-self:flex-start; }
+
+.home-steps {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+  counter-reset:home-step;
+}
+
+.home-step {
+  padding:16px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  counter-increment:home-step;
+}
+
+.home-step::before {
+  content:counter(home-step,decimal-leading-zero);
+  display:block;
+  margin-bottom:9px;
+  color:#c9aaff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.home-step h3 { margin-bottom:7px; font-size:16px; }
+.home-step p { margin:0; color:var(--muted); font-size:14px; }
+
+.home-note {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.home-note p { margin:5px 0 0; color:var(--muted); }
+  border:1px solid var(--border);
+  border-radius:12px;
+  counter-increment:home-step;
+}
+
+.home-step::before {
+  content:counter(home-step,decimal-leading-zero);
+  display:block;
+  margin-bottom:9px;
+  color:#c9aaff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.home-step h3 { margin-bottom:7px; font-size:16px; }
+.home-step p { margin:0; color:var(--muted); font-size:14px; }
+
+.home-note {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.home-note p { margin:5px 0 0; color:var(--muted); }
+
+/* =========================================================
+   NEW HOME SUB-SECTIONS — ADDITIVE PROMPT 4 UPDATE
+   ========================================================= */
+.home-subsection {
+  scroll-margin-top:100px;
+}
+
+.home-subsection-title {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.home-subsection-title h2 {
+  margin:0;
+}
+
+.home-subsection-description {
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.home-experiment-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+
+.home-experiment-empty {
+  padding:17px;
+  border:1px dashed var(--border);
+  background:var(--panel2);
+  border-radius:10px;
+  color:var(--muted);
+}
+
+.home-contest-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+
+.home-contest-card {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+}
+
+.home-contest-card h3 {
+  margin-bottom:8px;
+}
+
+.home-contest-card p {
+  color:var(--muted);
+}
+
+.home-main-event-statistics {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:10px;
+  margin:14px 0;
+}
+
+.home-stat-item {
+  background:#171027;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  min-width:0;
+}
+
+.home-stat-item strong {
+  display:block;
+  color:#d9c5ff;
+  font-size:20px;
+  overflow-wrap:anywhere;
+}
+
+.home-stat-item span {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+}
+
+.home-statistics-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:11px;
+}
+
+.home-statistics-card {
+  padding:15px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+}
+
+.home-statistics-card span {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:8px;
+}
+
+.home-statistics-card strong {
+  font-size:22px;
+  color:#d9c5ff;
+}
+
+.home-about-preview {
+  background:linear-gradient(145deg,#281d40,#1b1430);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+
+.home-about-preview p {
+  color:#ded2ee;
+  font-size:16px;
+}
+
+.home-about-preview button {
+  margin-top:8px;
+}
+
+.home-data-note {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:12px;
+}
+
+/* EXPERIMENTS SECTION — PROMPT 5 */
+.experiments-intro{background:linear-gradient(135deg,#281747,#171027 75%);border-color:#5a4180}
+.experiments-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+.experiments-toolbar label{min-width:0}
+.experiments-toolbar input,.experiments-toolbar select{margin-bottom:4px}
+.experiments-results-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.experiments-results-heading h3{margin:0}
+.experiment-results-count{color:var(--muted);font-size:13px}
+.experiment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:15px}
+.experiment-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--panel2);border:1px solid var(--border);border-radius:13px}
+.experiment-cover{display:grid;place-items:center;min-height:145px;max-height:210px;overflow:hidden;background:linear-gradient(135deg,#38245a,#171027);color:#decaff;font-size:42px}
+.experiment-cover img{display:block;width:100%;height:190px;object-fit:cover}
+.experiment-card-content{display:flex;flex:1;flex-direction:column;padding:16px;min-width:0}
+.experiment-card-content h4{margin:0 0 8px;font-size:18px;overflow-wrap:anywhere}
+.experiment-description{color:var(--muted);margin:0 0 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.experiment-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.experiment-category,.experiment-tag{display:inline-block;padding:5px 8px;border:1px solid var(--border);border-radius:999px;color:#e2d3ff;background:#171027;font-size:12px;overflow-wrap:anywhere}
+.experiment-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.experiment-card-actions .button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.experiment-details{margin-top:13px;color:var(--muted);font-size:13px}
+.experiment-details summary{width:fit-content;cursor:pointer;color:#d9c5ff}
+.experiment-details p{margin:8px 0 0}
+.experiment-empty-state{grid-column:1/-1;padding:24px 18px;border:1px dashed var(--border);border-radius:12px;background:var(--panel2);text-align:center}
+.experiment-empty-state h3{margin-bottom:8px}
+.experiment-empty-state p{margin:0;color:var(--muted)}
+.experiment-data-note{margin:16px 0 0;color:var(--muted);font-size:12px}
+@media(max-width:600px){.experiment-card-actions{flex-direction:column}.experiment-card-actions>*{width:100%}}
+
+/* GAME PLAYER + VISIT TRACKING — PROMPT 6 */
+.experiment-player{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);background:rgba(5,3,10,.88)}
+.experiment-player[hidden]{display:none}
+.experiment-player-dialog{display:flex;flex-direction:column;width:min(1200px,100%);height:min(850px,94vh);min-height:300px;overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 20px 70px rgba(0,0,0,.55)}
+.experiment-player-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--panel2);border-bottom:1px solid var(--border)}
+.experiment-player-heading{min-width:0}
+.experiment-player-heading h3{margin:0;overflow-wrap:anywhere}
+.experiment-player-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.experiment-player-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.experiment-player-controls button,.experiment-player-controls a{white-space:nowrap}
+.experiment-player-stage{position:relative;display:flex;flex:1;min-height:0;background:#08060d}
+.experiment-player-frame{display:block;width:100%;height:100%;min-height:0;border:0;background:#08060d}
+.experiment-player-placeholder{display:grid;place-items:center;width:100%;padding:24px;text-align:center;color:var(--muted)}
+.experiment-player-footer{padding:10px 14px;border-top:1px solid var(--border);background:var(--panel2);font-size:12px;color:var(--muted)}
+.experiment-player-status{margin:0}
+.experiment-player-status[data-state="success"]{color:var(--success)}
+.experiment-player-status[data-state="error"]{color:var(--danger)}
+.experiment-launch-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+@media(max-width:600px){.experiment-player{padding:0}.experiment-player-dialog{width:100%;height:100%;max-height:100%;border-radius:0}.experiment-player-header{align-items:flex-start;flex-direction:column}.experiment-player-controls{width:100%}.experiment-player-controls>*{flex:1}.experiment-player-controls button,.experiment-player-controls a{width:100%}}
+
+@media(max-width:600px) {
+  .home-hero { padding:24px 19px; }
+  .home-actions { flex-direction:column; }
+  .home-actions button { width:100%; }
+  .home-feature-card { min-height:0; }
+  .home-subsection-title { align-items:flex-start; }
+}
+
+/* =========================================================
+   ACCOUNT DASHBOARD
+   ========================================================= */
+
+.dashboard-header {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.dashboard-navigation {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:10px;
+  margin-bottom:18px;
+  background:#171027;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.dashboard-navigation button {
+  flex:1 1 auto;
+  min-width:100px;
+  background:var(--panel2);
+  border-color:var(--border);
+}
+
+.dashboard-navigation button.active {
+  background:var(--purple2);
+  border-color:var(--purple);
+}
+
+.dashboard-section { display:none; }
+.dashboard-section.active { display:block; }
+
+.dashboard-value {
+  color:#d8c4ff;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.dashboard-status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:7px;
+  background:#292044;
+  border:1px solid var(--border);
+  font-size:13px;
+}
+
+.dashboard-action { margin-top:12px; }
+
+.dashboard-empty {
+  padding:14px;
+  background:var(--panel2);
+  border:1px dashed var(--border);
+  border-radius:10px;
+  color:var(--muted);
+}
+
+.dashboard-card h3 { margin-bottom:10px; }
+.dashboard-section .panel { margin-bottom:14px; }
+
+@media(max-width:600px) {
+  main { width:94%; margin:18px auto; }
+  .panel { padding:16px; }
+  .dashboard-navigation button { flex:1 1 40%; }
+  nav { padding:10px; }
+  nav button { padding:10px 13px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+
+/* =========================================================
+   CONTEST FRAMEWORK — PROMPT 7
+   ========================================================= */
+.contest-introduction h2 { margin-bottom:10px; }
+.contest-toolbar-heading,
+.contest-program-heading {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+.contest-toolbar-heading h3,
+.contest-program-heading h3 { margin-bottom:6px; }
+.contest-toolbar-heading p,
+.contest-program-heading p { margin-top:0; }
+.contest-result-count {
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:13px;
+}
+.contest-filter-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.contest-program-type {
+  flex:0 0 auto;
+  padding:6px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--panel2);
+  color:#decaff;
+  font-size:12px;
+  font-weight:700;
+}
+.contest-instance-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:12px;
+  margin-top:14px;
+}
+.contest-instance-card {
+  min-width:0;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel2);
+}
+.contest-instance-card h4 {
+  margin:0 0 8px;
+  font-size:18px;
+  overflow-wrap:anywhere;
+}
+.contest-instance-card p { overflow-wrap:anywhere; }
+.contest-instance-description { color:var(--muted); }
+.contest-instance-meta {
+  display:grid;
+  gap:7px;
+  margin:13px 0;
+  font-size:13px;
+}
+.contest-instance-meta div {
+  display:grid;
+  grid-template-columns:minmax(90px,auto) 1fr;
+  gap:8px;
+}
+.contest-instance-meta dt { color:var(--muted); }
+.contest-instance-meta dd { margin:0; overflow-wrap:anywhere; }
+.contest-status {
+  display:inline-flex;
+  align-items:center;
+  padding:5px 9px;
+  margin-bottom:10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#171027;
+  color:var(--text);
+  font-size:12px;
+  font-weight:700;
+  text-transform:capitalize;
+}
+.contest-status[data-status="active"] { border-color:#328d6b; color:#bfffe4; }
+.contest-status[data-status="voting"] { border-color:#8a6ad0; color:#e1d2ff; }
+.contest-status[data-status="completed"] { color:#c9c0d5; }
+.contest-status[data-status="archived"] { color:#a99db8; }
+.contest-tag-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:12px;
+}
+.contest-tag {
+  padding:4px 8px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--muted);
+  font-size:12px;
+}
+  border-radius:7px;
+  color:var(--muted);
+  font-size:12px;
+}
+.contest-rules {
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:13px;
+}
+.contest-empty-state {
+  grid-column:1/-1;
+  padding:17px;
+  border:1px dashed var(--border);
+  border-radius:10px;
+  color:var(--muted);
+  background:var(--panel2);
+}
+.concept-contest-information {
+  margin:14px 0;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#171027;
+}
+.concept-contest-information h4 { margin:0 0 7px; color:#e6d8ff; }
+.concept-contest-information p { margin:6px 0; color:var(--muted); }
+.concept-contest-information .contest-rules { margin-top:10px; }
+#conceptContestLoadStatus { min-height:22px; color:var(--muted); font-size:13px; }
+.concept-submission-panel { margin-top:16px; padding:16px; border:1px solid var(--border); border-radius:12px; background:#171027; }
+.concept-submission-panel h4 { margin:0 0 8px; }
+.concept-submission-panel .muted { font-size:13px; }
+.concept-submission-form { margin-top:14px; }
+.concept-submission-form textarea { min-height:120px; resize:vertical; }
+.concept-submission-form button { margin-top:4px; }
+#conceptSubmissionStatus { min-height:22px; margin:10px 0; font-size:13px; color:var(--muted); }
+#conceptSubmissionStatus.error { color:var(--danger); }
+#conceptSubmissionStatus.success { color:var(--success); }
+.concept-submission-list { display:grid; gap:9px; margin-top:12px; }
+.concept-submission-item { padding:12px; border:1px solid var(--border); border-radius:9px; background:var(--panel2); }
+.concept-submission-item strong { display:block; margin-bottom:4px; overflow-wrap:anywhere; }
+.concept-submission-item p { margin:4px 0; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+.concept-submission-stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; color:var(--muted); font-size:12px; }
+.contest-detail-block {
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:13px;
+}
+.contest-detail-block strong { display:block; color:#e2d3ff; margin-bottom:4px; }
+@media(max-width:600px) {
+  .contest-toolbar-heading,
+  .contest-program-heading { flex-direction:column; }
+  .contest-result-count { margin:0; }
+}
+
+
+.main-event-voting{margin-top:18px;border:1px solid #554078;background:#171027;border-radius:12px;padding:18px}
+.main-event-voting h4{margin:0 0 8px;color:#e6d8ff}
+.main-event-voting-intro,.main-event-voting-note{color:var(--muted);font-size:13px;line-height:1.55}
+.main-event-vote-contest{border:1px solid var(--border);border-radius:10px;padding:15px;margin-top:14px;background:var(--panel2)}
+.main-event-vote-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.main-event-vote-choice:last-child{border-bottom:0}
+.main-event-vote-choice h5{margin:0 0 5px;font-size:15px}
+.main-event-vote-choice p{margin:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.main-event-vote-choice a{color:#d9c5ff}
+.main-event-vote-status{min-height:24px;margin-top:10px;font-size:13px}
+.main-event-vote-status.error{color:#ff9baf}.main-event-vote-status.success{color:#9ee6bd}
+.main-event-voting button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:560px){.main-event-vote-choice{grid-template-columns:1fr}.main-event-vote-choice button{width:100%}}
+
+
+/* MAIN EVENT RANKINGS + WEEKLY STATISTICS — PROMPT 9 */
+.main-event-voting-score{margin-top:6px!important;color:#e0ceff!important;font-weight:700}
+.main-event-weekly-contest{padding:14px;margin:12px 0;border:1px solid var(--border);border-radius:10px;background:var(--panel2)}
+.main-event-weekly-contest h4{margin:0 0 7px;color:#e6d8ff}
+.main-event-weekly-list{margin:8px 0 0;padding-left:24px}
+.main-event-weekly-list li{padding:7px 4px;color:var(--muted);border-bottom:1px solid var(--border)}
+.main-event-weekly-list li:last-child{border-bottom:0}
+.main-event-weekly-list li strong{color:var(--text)}
+.main-event-weekly-list li span{float:right;color:#d9c5ff;font-weight:700}
+@media(max-width:560px){.main-event-weekly-list li span{float:none;display:block;margin-top:3px}}
+
+/* MAIN EVENT COMPLETE RANKED BALLOTS — PROMPT 9 REVISION */
+.main-event-rank-control{display:flex;flex-direction:column;gap:5px;min-width:150px;color:var(--muted);font-size:.9rem}
+.main-event-rank-control select{width:100%;min-height:42px;border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--panel);color:var(--text)}
+.main-event-submit-ranking{margin:12px 0 18px;min-height:44px}
+.main-event-weekly-list li span{display:block;float:none;margin-top:4px}
+@media(max-width:560px){.main-event-rank-control{width:100%;min-width:0}.main-event-vote-choice{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+
+<header>
+  <h1>Majestic Delicate Jewel's Playable Game Experiments</h1>
+  <p>Discover, play, vote, explore, and support experimental game concepts.</p>
+</header>
+
+<div class="navigation-wrapper">
+  <nav id="mainNavigation" role="tablist" aria-label="Main website navigation">
+    <button type="button" class="active" role="tab"
+      id="tab-home" aria-controls="home"
+      aria-selected="true" tabindex="0" data-tab="home">Home</button>
+
+    <button type="button" role="tab"
+      id="tab-experiments" aria-controls="experiments"
+      aria-selected="false" tabindex="-1" data-tab="experiments">Experiments</button>
+
+    <button type="button" role="tab"
+      id="tab-contest" aria-controls="contest"
+      aria-selected="false" tabindex="-1" data-tab="contest">Contest</button>
+
+    <button type="button" role="tab"
+      id="tab-gallery" aria-controls="gallery"
+      aria-selected="false" tabindex="-1" data-tab="gallery">Gallery</button>
+
+    <button type="button" role="tab"
+      id="tab-stats" aria-controls="stats"
+      aria-selected="false" tabindex="-1" data-tab="stats">Stats</button>
+
+    <button type="button" role="tab"
+      id="tab-history" aria-controls="history"
+      aria-selected="false" tabindex="-1" data-tab="history">History</button>
+
+    <button type="button" role="tab"
+      id="tab-account" aria-controls="account"
+      aria-selected="false" tabindex="-1" data-tab="account">Account</button>
+
+    <button type="button" role="tab"
+      id="tab-wordLibrary" aria-controls="wordLibrary"
+      aria-selected="false" tabindex="-1" data-tab="wordLibrary">Word Library</button>
+
+    <button type="button" role="tab"
+      id="tab-about" aria-controls="about"
+      aria-selected="false" tabindex="-1" data-tab="about">About</button>
+  </nav>
+</div>
+
+<div id="navigationAnnouncement" class="visually-hidden"
+  aria-live="polite" aria-atomic="true"></div>
+
+<main id="mainContent" tabindex="-1">
+
+<!-- =======================================================
+     HOME — ORIGINAL DISPLAY PRESERVED
+     ======================================================= -->
+
+<section id="home" class="tab active" role="tabpanel"
+  aria-labelledby="tab-home" tabindex="0">
+
+  <!-- ORIGINAL HOME HERO -->
+  <div class="panel home-hero">
+    <span class="home-eyebrow">Independent Game Experiments</span>
+    <h2>Discover new ideas. Play experimental games. Help shape what comes next.</h2>
+    <p>
+      Welcome to Majestic Delicate Jewel's Playable Game Experiments — a place
+      to explore playable prototypes, follow creative experiments, and help
+      identify which ideas deserve further development.
+    </p>
+    <div class="home-actions">
+      <button type="button" onclick="showTab('experiments')">Explore Experiments</button>
+      <button type="button" class="secondary" onclick="showTab('contest')">Explore Contests</button>
+      <button type="button" class="secondary" onclick="showTab('account')">My Account</button>
+    </div>
+  </div>
+
+  <!-- ORIGINAL SIX DESTINATION CARDS -->
+  <section class="panel" aria-labelledby="home-discover-heading">
+    <div class="home-section-heading">
+      <h2 id="home-discover-heading">Explore the Website</h2>
+      <p class="muted">Choose where you would like to go.</p>
+    </div>
+    <div class="home-feature-grid">
+      <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">🎮</div>
+        <h3>Playable Experiments</h3>
+        <p>Discover experimental games and try playable builds as they become available.</p>
+        <button type="button" onclick="showTab('experiments')">Browse Experiments</button>
+      </article>
+
+      <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">🏆</div>
+        <h3>Contests</h3>
+        <p>Explore the Main Event and Concept Making Contest as their features are introduced.</p>
+        <button type="button" onclick="showTab('contest')">View Contests</button>
+      </article>
+
+      <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">🖼️</div>
+        <h3>Player Gallery</h3>
+        <p>Find player-related activity and community contributions when gallery features become available.</p>
+        <button type="button" onclick="showTab('gallery')">Visit Gallery</button>
+      </article>
+
+      <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">📊</div>
+        <h3>Statistics</h3>
+        <p>Follow overall and weekly website statistics when verified tracking data is available.</p>
+        <button type="button" onclick="showTab('stats')">View Statistics</button>
+      </article>
+
+      <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">👤</div>
+        <h3>Player Account</h3>
+        <p>Sign in or create an account to access your account dashboard and its available features.</p>
+        <button type="button" onclick="showTab('account')">Open Account</button>
+      </article>
+
+      <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">ℹ️</div>
+        <h3>About the Creator</h3>
+        <p>Learn about the creator and the purpose behind these playable game experiments.</p>
+        <button type="button" onclick="showTab('about')">Read About</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ORIGINAL FOUR-STEP EXPLANATION -->
+  <section class="panel" aria-labelledby="home-how-heading">
+    <div class="home-section-heading">
+      <h2 id="home-how-heading">How the Platform Works</h2>
+    </div>
+    <div class="home-steps">
+      <article class="home-step">
+        <h3>Discover</h3>
+        <p>Explore the experiments and learn what each playable game is about.</p>
+      </article>
+      <article class="home-step">
+        <h3>Play</h3>
+        <p>Try available playable experiments when they are published.</p>
+      </article>
+      <article class="home-step">
+        <h3>Participate</h3>
+        <p>Take part in the relevant contest and community features as they are released.</p>
+      </article>
+      <article class="home-step">
+        <h3>Follow Progress</h3>
+        <p>Check rankings, statistics, gallery activity, and history as those systems become available.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="muted" style="text-align:center;font-size:13px">
+    Features that are still under development will become available in their designated development stages.
+  </p>
+  </p>
+
+  <!-- =====================================================
+       NEW HOME SUB-SECTION 1 — EXPERIMENTS
+       ===================================================== -->
+
+  <section class="panel home-subsection" id="homeExperimentsSection"
+    aria-labelledby="homeExperimentsHeading">
+
+    <div class="home-subsection-title">
+      <div>
+        <h2 id="homeExperimentsHeading">All Playable Game Experiments</h2>
+        <p class="home-subsection-description">
+          Displaying the playable game experiments published on this website.
+        </p>
+      </div>
+      <button type="button" class="secondary"
+        onclick="showTab('experiments')">
+        Open Experiments
+      </button>
+    </div>
+
+    <div id="homeExperimentList" class="home-experiment-list">
+      <div class="home-experiment-empty">
+        No playable game experiments have been published yet.
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       NEW HOME SUB-SECTION 2 — CONTESTS
+       ===================================================== -->
+
+  <section class="panel home-subsection" id="homeContestsSection"
+    aria-labelledby="homeContestsHeading">
+
+    <div class="home-subsection-title">
+      <div>
+        <h2 id="homeContestsHeading">All Contests</h2>
+        <p class="home-subsection-description">
+          Explore the contests available on this website.
+        </p>
+      </div>
+      <button type="button" class="secondary"
+        onclick="showTab('contest')">
+        Open Contest
+      </button>
+    </div>
+
+    <div class="home-contest-list">
+
+      <!-- MAIN EVENT: STATISTICS PREVIEW -->
+      <article class="home-contest-card">
+        <h3>Main Event</h3>
+        <p>
+          Help determine which playable game experiment should receive
+          the highest priority for development into a polished, complete game.
+        </p>
+
+        <div class="home-main-event-statistics">
+          <div class="home-stat-item">
+            <strong id="homeMainEventExperimentCount">Not available</strong>
+            <span>Eligible Experiments</span>
+          </div>
+
+          <div class="home-stat-item">
+            <strong id="homeMainEventVoteCount">Not available</strong>
+            <span>Total Votes</span>
+          </div>
+
+          <div class="home-stat-item">
+            <strong id="homeMainEventVoterCount">Not available</strong>
+            <span>Unique Voters</span>
+          </div>
+
+          <div class="home-stat-item">
+            <strong id="homeMainEventLeader">Not available</strong>
+            <span>Current Top-Ranked Experiment</span>
+          </div>
+        </div>
+
+        <p class="home-data-note">
+          Main Event statistics will be populated from the Contest system
+          when its voting and ranking features are implemented.
+        </p>
+
+        <button type="button" onclick="showTab('contest')">
+          View Main Event
+        </button>
+      </article>
+
+      <!-- OTHER CONTEST BUTTON -->
+      <article class="home-contest-card">
+        <h3>Concept Making Contest</h3>
+        <p>
+          Participate in the creation and submission of original game concepts.
+        </p>
+        <button type="button" onclick="showTab('contest')">
+          Open Concept Making Contest
+        </button>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       NEW HOME SUB-SECTION 3 — STATISTICS
+       ===================================================== -->
+
+  <section class="panel home-subsection" id="homeStatisticsSection"
+    aria-labelledby="homeStatisticsHeading">
+
+    <div class="home-subsection-title">
+      <div>
+        <h2 id="homeStatisticsHeading">Statistics</h2>
+        <p class="home-subsection-description">
+          Overall and weekly statistics for the website.
+        </p>
+      </div>
+      <button type="button" class="secondary"
+        onclick="showTab('stats')">
+        Open Statistics
+      </button>
+    </div>
+
+    <h3>Overall Statistics</h3>
+
+    <div class="home-statistics-grid">
+
+      <div class="home-statistics-card">
+        <span>Number of Game Visits</span>
+        <strong id="homeStatGameVisits">Not available</strong>
+      </div>
+
+      <div class="home-statistics-card">
+        <span>Number of Registered Players</span>
+        <strong id="homeStatRegisteredPlayers">Not available</strong>
+      </div>
+
+      <div class="home-statistics-card">
+        <span>Number of Voters</span>
+        <strong id="homeStatVoters">Not available</strong>
+      </div>
+
+      <div class="home-statistics-card">
+        <span>Number of Contestants</span>
+        <strong id="homeStatContestants">Not available</strong>
+      </div>
+
+      <div class="home-statistics-card">
+        <span>Number of Contest Submissions</span>
+        <strong id="homeStatSubmissions">Not available</strong>
+      </div>
+
+      <div class="home-statistics-card">
+        <span>Number of Commenters</span>
+        <strong id="homeStatCommenters">Not available</strong>
+      </div>
+
+    </div>
+    <h3 style="margin-top:24px">Weekly Statistics</h3>
+
+    <div class="home-statistics-grid">
+
+      <div class="home-statistics-card">
+        <span>Number of Game Visits This Week</span>
+        <strong id="homeStatWeeklyVisits">Not available</strong>
+      </div>
+
+      <div class="home-statistics-card">
+        <span>Number of Active Registered Players This Week</span>
+        <strong id="homeStatWeeklyPlayers">Not available</strong>
+      </div>
+
+      <div class="home-statistics-card">
+        <span>Number of New Votes This Week</span>
+        <strong id="homeStatWeeklyVotes">Not available</strong>
+      </div>
+
+      <div class="home-statistics-card">
+        <span>Number of Comments This Week</span>
+        <strong id="homeStatWeeklyComments">Not available</strong>
+      </div>
+
+    </div>
+
+    <p class="home-data-note">
+      Statistics are not calculated from browser visits or local storage.
+      These values require verified database records and server-side aggregation.
+    </p>
+  </section>
+
+  <!-- ORIGINAL CLOSING INVITATION — MOVED BEFORE THE CREATOR SECTION -->
+  <section class="panel home-note" aria-labelledby="home-community-heading">
+    <div>
+      <h2 id="home-community-heading">Be Part of the Journey</h2>
+      <p>Every experiment is an opportunity to explore an idea and discover its potential.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       NEW HOME SUB-SECTION 4 — ABOUT THE CREATOR
+       ===================================================== -->
+
+  <section class="panel home-subsection" id="homeAboutSection"
+    aria-labelledby="homeAboutHeading">
+
+    <div class="home-subsection-title">
+      <h2 id="homeAboutHeading">Learn About the Creator</h2>
+    </div>
+
+    <div class="home-about-preview">
+      <p>
+        I am an independent game concept creator working with AI-assisted
+        development tools to turn original game ideas into playable experiments.
+      </p>
+      <button type="button" onclick="showTab('about')">
+        Read More
+      </button>
+    </div>
+  </section>
+
+</section>
+
+<!-- =======================================================
+     EXPERIMENTS TAB — EXISTING DISPLAY PRESERVED
+     ======================================================= -->
+
+<section id="experiments" class="tab" role="tabpanel"
+  aria-labelledby="tab-experiments" tabindex="0" hidden>
+  <div class="panel experiments-intro">
+    <span class="home-eyebrow">Explore and Play</span>
+    <h2>All Playable Game Experiments</h2>
+    <p class="muted">Browse publicly published game experiments, learn about each prototype, and open an available playable build.</p>
+  </div>
+  <div class="panel">
+    <h3>Find an Experiment</h3>
+    <div class="experiments-toolbar">
+      <label for="experimentSearch">Search experiments
+        <input id="experimentSearch" type="search" placeholder="Search by title, description, or tag..." autocomplete="off">
+      </label>
+      <label for="experimentCategoryFilter">Category
+        <select id="experimentCategoryFilter"><option value="all">All categories</option></select>
+      </label>
+      <label for="experimentSort">Sort by
+        <select id="experimentSort">
+          <option value="newest">Recently updated</option>
+          <option value="oldest">Oldest updated</option>
+          <option value="title-asc">Title: A to Z</option>
+          <option value="title-desc">Title: Z to A</option>
+        </select>
+      </label>
+    </div>
+    <button type="button" class="secondary" id="clearExperimentFilters">Clear Search and Filters</button>
+  </div>
+  <div class="panel">
+    <div class="experiments-results-heading">
+      <h3>Published Experiments</h3>
+      <span id="experimentResultsCount" class="experiment-results-count" aria-live="polite">0 experiments</span>
+    </div>
+    <div id="experimentList" class="experiment-grid" aria-live="polite">
+      <div class="experiment-empty-state">
+        <h3>No playable game experiments have been published yet.</h3>
+        <p>Published experiments will appear here when they become available.</p>
+      </div>
+    </div>
+    <p class="experiment-data-note">Only publicly published experiments are displayed. Draft and private records are excluded. Opening a playable build starts a player session. Visit events are sent to the secure tracking endpoint; totals are not displayed unless verified server data is available.</p>
+  </div>
+
+  <!-- GAME PLAYER — PROMPT 6 -->
+  <div id="experimentPlayer" class="experiment-player" role="dialog" aria-modal="true" aria-labelledby="experimentPlayerTitle" aria-describedby="experimentPlayerStatus" hidden>
+    <div class="experiment-player-dialog" role="document">
+      <div class="experiment-player-header">
+        <div class="experiment-player-heading">
+          <h3 id="experimentPlayerTitle">Game Player</h3>
+          <p>Playable experiment</p>
+        </div>
+        <div class="experiment-player-controls">
+          <a id="experimentPlayerExternal" class="button secondary experiment-launch-button" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in New Tab</a>
+          <button type="button" class="secondary" id="closeExperimentPlayer">Close Player</button>
+        </div>
+      </div>
+      <div id="experimentPlayerStage" class="experiment-player-stage">
+        <div class="experiment-player-placeholder">Choose a published experiment to begin.</div>
+      </div>
+      <div class="experiment-player-footer">
+        <p id="experimentPlayerStatus" class="experiment-player-status" data-state="info" role="status" aria-live="polite">The player is ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     CONTEST TAB — PROMPT 7: CONTEST FRAMEWORK
+     ======================================================= -->
+
+<section id="contest" class="tab" role="tabpanel"
+  aria-labelledby="tab-contest" tabindex="0" hidden>
+
+  <div class="panel contest-introduction">
+    <h2>All Contests</h2>
+    <p>
+      Explore the Main Event and Concept Making Contest. Each published
+      contest instance can have its own description, category, schedule,
+      rules, and lifecycle status.
+    </p>
+    <div class="notice" role="note">
+      This stage establishes the contest framework and display system.
+      Contest creation and administration require a trusted publishing
+      source. Submissions, voting, and rankings will be implemented in
+      their respective later stages. No contest schedules, participants,
+      votes, or results are invented here.
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="contest-toolbar-heading">
+      <div>
+        <h3>Find a Contest</h3>
+        <p class="muted">Search published contest instances or filter by lifecycle status.</p>
+      </div>
+      <p id="contestResultCount" class="contest-result-count" aria-live="polite">0 published contests</p>
+    </div>
+
+    <div class="contest-filter-grid">
+      <div>
+        <label for="contestSearch">Search contests</label>
+        <input id="contestSearch" type="search" placeholder="Search title, description, or category">
+      </div>
+      <div>
+        <label for="contestStatusFilter">Contest status</label>
+        <select id="contestStatusFilter">
+          <option value="all">All statuses</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="active">Active</option>
+          <option value="voting">Voting</option>
+          <option value="completed">Completed</option>
+          <option value="archived">Archived</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="secondary" id="clearContestFilters">Clear Filters</button>
+  </div>
+
+  <div class="panel contest-program-panel" aria-labelledby="mainEventContestHeading">
+    <div class="contest-program-heading">
+      <div>
+        <h3 id="mainEventContestHeading">Main Event</h3>
+        <p>
+          A contest focused on deciding which published playable game
+          experiment should receive the highest priority for development
+          into a polished, complete game.
+        </p>
+      </div>
+      <span class="contest-program-type">Game Experiment Priority</span>
+    </div>
+    <div id="contestMainEventList" class="contest-instance-list" aria-live="polite">
+      <div class="contest-empty-state">No Main Event contest instances have been published yet.</div>
+    </div>
+    <section class="main-event-voting" aria-labelledby="mainEventVotingHeading">
+      <h4 id="mainEventVotingHeading">Main Event Voting</h4>
+      <p class="main-event-voting-intro">Rank every published playable experiment in each eligible Main Event. You must be signed in with a registered player account. Each account may submit one complete ranking per contest; once submitted, it cannot be changed or withdrawn. Voting is accepted only during the published voting period.</p>
+      <p class="main-event-voting-note">For each ballot, assign every eligible experiment a unique priority position: +1 point for the lowest-priority pick, up to +N points for the highest-priority pick, where N is the total number of eligible experiments. Points from all verified ballots are added together. Weekly statistics show accumulated priority points from lowest to highest, plus how often each experiment received the highest priority. Voter identities remain private. This system is separate from Concept Making Contest voting.</p>
+      <div id="mainEventVotingStatus" class="main-event-vote-status" role="status" aria-live="polite">Loading verified Main Event voting data…</div>
+      <div id="mainEventVotingContests" aria-live="polite"></div>
+    </section>
+
+  </div>
+
+  <div class="panel contest-program-panel" aria-labelledby="conceptMakingContestHeading">
+    <div class="contest-program-heading">
+      <div>
+        <h3 id="conceptMakingContestHeading">Concept Making Contest</h3>
+        <p>
+          A contest framework for presenting original game concepts and
+          organizing future concept-making activities.
+        </p>
+      </div>
+      <span class="contest-program-type">Original Game Concepts</span>
+    </div>
+    <div class="concept-contest-information">
+      <h4>Contest information and eligibility</h4>
+      <p>Published contest records will provide the official description, eligibility requirements, rules, and submission period. Check each contest's information before preparing a concept.</p>
+      <p>Submission guidelines will be displayed here when provided by the contest organizer. Submissions are accepted only during each published contest's active submission period and require a registered player account.</p>
+      <p id="conceptContestLoadStatus" role="status" aria-live="polite">Loading published Concept Making Contest information…</p>
+    </div>
+    <div id="contestConceptList" class="contest-instance-list" aria-live="polite">
+      <div class="contest-empty-state">No Concept Making Contest instances have been published yet.</div>
+    </div>
+    <section class="concept-submission-panel" aria-labelledby="conceptSubmissionHeading">
+      <h4 id="conceptSubmissionHeading">Submit an original game concept</h4>
+      <p class="muted">Describe your idea clearly. A submission is permanently recorded when accepted. You may submit more than one concept, but each title must be unique within the same contest. Your submissions remain private at this stage.</p>
+      <p id="conceptSubmissionLoginNotice" class="muted">Sign in with your registered player account to submit a concept.</p>
+      <form id="conceptSubmissionForm" class="concept-submission-form" hidden>
+        <label for="conceptSubmissionContest">Open contest</label>
+        <select id="conceptSubmissionContest" name="contest_id" required>
+          <option value="">Loading available contests…</option>
+        </select>
+        <label for="conceptSubmissionTitle">Concept title</label>
+        <input id="conceptSubmissionTitle" name="title" type="text" minlength="3" maxlength="100" required placeholder="Give your game concept a title">
+        <label for="conceptSubmissionTagline">Short tagline (optional)</label>
+        <input id="conceptSubmissionTagline" name="tagline" type="text" maxlength="180" placeholder="Summarize the idea in one sentence">
+        <label for="conceptSubmissionDescription">Concept description (50–5,000 characters)</label>
+        <textarea id="conceptSubmissionDescription" name="description" minlength="50" maxlength="5000" required placeholder="Explain the world, objective, player experience, and what makes the game interesting."></textarea>
+        <label for="conceptSubmissionGenre">Genre (optional)</label>
+        <input id="conceptSubmissionGenre" name="genre" type="text" maxlength="60" placeholder="e.g. Puzzle, adventure, strategy">
+        <label for="conceptSubmissionMechanics">Gameplay mechanics (optional)</label>
+        <textarea id="conceptSubmissionMechanics" name="gameplay_mechanics" maxlength="3000" placeholder="Describe the main gameplay mechanics."></textarea>
+        <label for="conceptSubmissionPlatform">Target platform (optional)</label>
+        <input id="conceptSubmissionPlatform" name="target_platform" type="text" maxlength="120" placeholder="e.g. Browser, PC, mobile">
+        <button id="conceptSubmissionSubmit" type="submit">Submit concept</button>
+      </form>
+      <p id="conceptSubmissionStatus" role="status" aria-live="polite">Loading submission availability…</p>
+      <div>
+        <strong>My submissions</strong>
+        <div id="conceptMySubmissions" class="concept-submission-list" aria-live="polite">
+          <div class="contest-empty-state">Sign in to view your private submissions.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- =======================================================
+     GALLERY TAB — EXISTING DISPLAY PRESERVED
+     ======================================================= -->
+
+<section id="gallery" class="tab" role="tabpanel"
+  aria-labelledby="tab-gallery" tabindex="0" hidden>
+  <div class="panel">
+    <h2>Gallery</h2>
+    <p>Search for a registered player's public profile.</p>
+    <label for="gallerySearch">Username</label>
+    <input id="gallerySearch" placeholder="Enter a username">
+    <p class="muted">Public profile search is a future feature. Email discoverability should require the player's explicit opt-in.</p>
+  </div>
+</section>
+<!-- =======================================================
+     STATS TAB — EXISTING DISPLAY PRESERVED
+     ======================================================= -->
+
+<section id="stats" class="tab" role="tabpanel"
+  aria-labelledby="tab-stats" tabindex="0" hidden>
+  <div class="panel">
+    <h2>Statistics</h2>
+    <p>Overall statistics and weekly statistics are based on verified records. Main Event weekly reporting runs Monday through Sunday in UTC, aggregates ranked-ballot priority points, and never reveals voter identities.</p>
+    <p id="siteStatisticsStatus" class="muted" aria-live="polite">Loading verified site statistics…</p>
+    <p class="muted">Contestant, submission, commenter, and comment totals are marked “Not tracked” because this project has no verified data source for those activities yet.</p>
+    <section class="panel" aria-labelledby="mainEventWeeklyStatsHeading">
+      <h3 id="mainEventWeeklyStatsHeading">Main Event — This Week's Priority Statistics</h3>
+      <p class="muted">Experiments are ordered from the fewest accumulated priority points this week to the most. Statistics also count highest-priority placements. Only published eligible experiments are included.</p>
+      <div id="mainEventWeeklyStatistics" aria-live="polite"><p class="muted">Loading verified weekly statistics…</p></div>
+    </section>
+    <div class="card-grid">
+      <div class="small-card"><strong>Number of Game Visits</strong><p id="statGameVisits">Loading verified data…</p></div>
+      <div class="small-card"><strong>Registered Players</strong><p id="statRegisteredPlayers">Loading verified data…</p></div>
+      <div class="small-card"><strong>Voters</strong><p id="statVoters">Loading verified data…</p></div>
+      <div class="small-card"><strong>Ranked Ballots</strong><p id="statRankedBallots">Loading verified data…</p></div>
+      <div class="small-card"><strong>Ranked Choices</strong><p id="statRankedChoices">Loading verified data…</p></div>
+      <div class="small-card"><strong>Contestants</strong><p>Not tracked</p></div>
+      <div class="small-card"><strong>Contest Submissions</strong><p>Not tracked</p></div>
+      <div class="small-card"><strong>Commenters</strong><p>Not tracked</p></div>
+      <div class="small-card"><strong>Comments</strong><p>Not tracked</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     HISTORY TAB — EXISTING DISPLAY PRESERVED
+     ======================================================= -->
+
+<section id="history" class="tab" role="tabpanel"
+  aria-labelledby="tab-history" tabindex="0" hidden>
+  <div class="panel">
+    <h2>Statistics History</h2>
+    <p class="muted">The historical statistics framework will be developed in a later stage. No historical data is fabricated.</p>
+  </div>
+</section>
+
+<!-- =======================================================
+     ACCOUNT TAB — EXISTING DISPLAY PRESERVED
+     ======================================================= -->
+
+<section id="account" class="tab" role="tabpanel"
+  aria-labelledby="tab-account" tabindex="0" hidden>
+
+  <div class="panel">
+    <h2>My Account</h2>
+    <div id="accountStatus" class="muted">Checking account session...</div>
+    <div id="accountMessage" class="message" role="status" aria-live="polite"></div>
+
+    <div id="accountChoices" class="hidden">
+      <button onclick="showAccountPanel('loginPanel')">Login</button>
+      <button onclick="beginSignup()">Sign Up</button>
+    </div>
+
+    <div id="loginPanel" class="hidden">
+      <h3>Login</h3>
+      <form id="loginForm">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" required minlength="3" maxlength="20" autocomplete="username">
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password">
+
+        <label for="loginAccountId">Account ID</label>
+        <input id="loginAccountId" class="pair-input" placeholder="A0B1C2D3E4" required maxlength="10" autocomplete="off">
+
+        <button type="submit">Login</button>
+      </form>
+      <button class="secondary" onclick="showAccountPanel('recoveryMenu')">Forgot login information?</button>
+      <button class="secondary" onclick="showAccountPanel('accountChoices')">Back</button>
+    </div>
+
+    <div id="signupPanel" class="hidden">
+      <h3>Create an Account</h3>
+      <form id="signupForm">
+        <label for="signupUsername">Username</label>
+        <input id="signupUsername" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username">
+
+        <label for="signupPassword">Password</label>
+        <input id="signupPassword" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+
+        <label for="signupPasswordConfirm">Confirm Password</label>
+        <input id="signupPasswordConfirm" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+
+        <p class="muted">Your password must contain 10–128 characters.</p>
+        <button type="submit">Continue to Account ID Minigame</button>
+      </form>
+      <button class="secondary" onclick="showAccountPanel('accountChoices')">Back</button>
+    </div>
+
+    <div id="minigamePanel" class="hidden">
+      <h3>Account ID Minigame</h3>
+      <p>Match each displayed word to its correct letter-number pair.</p>
+      <p>Enter five answers in the order shown. Example: A0B1C2D3E4.</p>
+      <div id="minigameWords"></div>
+      <form id="minigameForm">
+        <label for="minigameAnswers">Enter your five letter-number pairs</label>
+        <input id="minigameAnswers" class="pair-input" placeholder="A0B1C2D3E4" required maxlength="10" autocomplete="off">
+        <button type="submit">Verify Answers</button>
+      </form>
+      <p class="muted">The challenge expires after 10 minutes. Your answers are verified by the server.</p>
+    </div>
+
+    <div id="credentialsPanel" class="hidden">
+      <h3>Your Account Credentials</h3>
+      <p class="notice">Save these credentials somewhere private and secure. The recovery code is displayed only when issued or replaced. Do not share it with anyone.</p>
+      <div id="newAccountIdArea" class="hidden">
+        <label for="newAccountIdDisplay">Your Account ID</label>
+        <input id="newAccountIdDisplay" readonly>
+      </div>
+      <label for="newRecoveryCodeDisplay">Your Recovery Code</label>
+      <input id="newRecoveryCodeDisplay" readonly>
+      <button onclick="copyCredential('newRecoveryCodeDisplay')">Copy Recovery Code</button>
+      <button onclick="copyCredential('newAccountIdDisplay')">Copy Account ID</button>
+      <p id="credentialExplanation" class="muted"></p>
+      <button onclick="finishCredentialDisplay()">Continue</button>
+    </div>
+
+    <div id="recoveryMenu" class="hidden">
+      <h3>Account Recovery</h3>
+      <p>Select the information you need to recover.</p>
+      <button onclick="showAccountPanel('recoverPasswordPanel')">Forgot Password</button>
+      <button onclick="showAccountPanel('recoverUsernamePanel')">Forgot Username</button>
+      <button onclick="showAccountPanel('recoverAccountIdPanel')">Forgot Account ID</button>
+      <button class="secondary" onclick="showAccountPanel('loginPanel')">Back to Login</button>
+    </div>
+
+    <div id="recoverPasswordPanel" class="hidden">
+      <h3>Recover Password</h3>
+      <form id="recoverPasswordForm">
+        <label for="passwordRecoveryCode">Current Recovery Code</label>
+        <input id="passwordRecoveryCode" class="pair-input" maxlength="12" required autocomplete="off">
+
+        <label for="newPassword">New Password</label>
+        <input id="newPassword" type="password" minlength="10" maxlength="128" required autocomplete="new-password">
+
+        <label for="confirmNewPassword">Confirm New Password</label>
+        <input id="confirmNewPassword" type="password" minlength="10" maxlength="128" required autocomplete="new-password">
+
+        <button type="submit">Replace Password</button>
+      </form>
+      <button class="secondary" onclick="showAccountPanel('recoveryMenu')">Back</button>
+    </div>
+
+    <div id="recoverUsernamePanel" class="hidden">
+      <h3>Recover Username</h3>
+      <form id="recoverUsernameForm">
+        <label for="usernameRecoveryCode">Current Recovery Code</label>
+        <input id="usernameRecoveryCode" class="pair-input" maxlength="12" required autocomplete="off">
+        <button type="submit">Recover Username</button>
+      </form>
+      <button class="secondary" onclick="showAccountPanel('recoveryMenu')">Back</button>
+    </div>
+
+    <div id="recoverAccountIdPanel" class="hidden">
+      <h3>Replace Account ID</h3>
+      <form id="recoverAccountIdForm">
+        <label for="accountIdRecoveryCode">Current Recovery Code</label>
+        <input id="accountIdRecoveryCode" class="pair-input" maxlength="12" required autocomplete="off">
+        <button type="submit">Continue to Minigame</button>
+      </form>
+      <button class="secondary" onclick="showAccountPanel('recoveryMenu')">Back</button>
+    </div>
+
+    <div id="loggedInPanel" class="hidden">
+
+      <div class="dashboard-header">
+        <div>
+          <h2>My Account Dashboard</h2>
+          <p class="muted">Manage your account information and security.</p>
+          <p id="loggedInUsername" class="muted"></p>
+        </div>
+        <span class="dashboard-status">Authenticated session</span>
+      </div>
+
+      <div class="dashboard-navigation" id="dashboardNavigation">
+        <button type="button" class="active" data-dashboard-section="overview"
+          onclick="showDashboardSection('overview')">Overview</button>
+        <button type="button" data-dashboard-section="profile"
+          onclick="showDashboardSection('profile')">Profile</button>
+        <button type="button" data-dashboard-section="security"
+          onclick="showDashboardSection('security')">Security</button>
+        <button type="button" data-dashboard-section="password"
+          onclick="showDashboardSection('password')">Password</button>
+        <button type="button" data-dashboard-section="session"
+          onclick="showDashboardSection('session')">Session</button>
+      </div>
+
+      <div id="dashboardOverview" class="dashboard-section active">
+        <div class="panel">
+          <h3>Welcome to Your Dashboard</h3>
+          <p id="dashboardWelcome">Welcome, Player!</p>
+          <p class="muted">This is your private account management area.</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="small-card dashboard-card">
+            <h3>Username</h3>
+            <p class="dashboard-value" id="dashboardOverviewUsername">Not available</p>
+          </div>
+          <div class="small-card dashboard-card">
+            <h3>Registration Status</h3>
+            <p class="dashboard-value">Registered session</p>
+          </div>
+          <div class="small-card dashboard-card">
+            <h3>Account ID</h3>
+            <p class="dashboard-value" id="dashboardOverviewAccountId">Status not provided</p>
+          </div>
+          <div class="small-card dashboard-card">
+            <h3>Recovery Code</h3>
+            <p class="dashboard-value" id="dashboardOverviewRecovery">Status not provided</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Account Creation</h3>
+          <p id="dashboardCreatedAt" class="dashboard-value">Not provided by the current session.</p>
+        </div>
+      </div>
+
+      <div id="dashboardProfile" class="dashboard-section">
+        <div class="panel">
+          <h3>Profile Information</h3>
+          <label>Current Username</label>
+          <p id="dashboardProfileUsername" class="dashboard-value">Not available</p>
+          <label>Supabase User ID</label>
+          <p id="dashboardProfileUserId" class="dashboard-value">Not available</p>
+          <div class="dashboard-empty">
+            Username editing is not enabled yet. The current account-auth backend must implement an authenticated username-change action before this operation can be safely enabled.
+          </div>
+        </div>
+      </div>
+      <div id="dashboardSecurity" class="dashboard-section">
+        <div class="panel">
+          <h3>Account Security</h3>
+          <div class="card-grid">
+            <div class="small-card">
+              <strong>Account ID Status</strong>
+              <p id="dashboardSecurityAccountId">Not reported by backend</p>
+            </div>
+            <div class="small-card">
+              <strong>Recovery Code Status</strong>
+              <p id="dashboardSecurityRecovery">Not reported by backend</p>
+            </div>
+          </div>
+          <p class="notice">
+            Your Account ID and recovery code are private credentials. They should never be displayed as stored values in your dashboard.
+          </p>
+          <h3>Recovery Options</h3>
+          <p class="muted">Use the existing account recovery procedures if you need to replace your credentials.</p>
+          <button type="button" class="secondary dashboard-action"
+            onclick="showAccountPanel('recoveryMenu')">
+            Open Account Recovery
+          </button>
+        </div>
+      </div>
+
+      <div id="dashboardPassword" class="dashboard-section">
+        <div class="panel">
+          <h3>Password Management</h3>
+          <div class="dashboard-empty">
+            The existing backend does not yet provide a verified authenticated password-change action. The recovery-code password replacement procedure remains available.
+          </div>
+          <p class="muted">
+            To replace your password using the currently implemented recovery workflow, use your recovery code.
+          </p>
+          <button type="button" class="dashboard-action"
+            onclick="showAccountPanel('recoverPasswordPanel')">
+            Open Password Recovery
+          </button>
+        </div>
+      </div>
+
+      <div id="dashboardSession" class="dashboard-section">
+        <div class="panel">
+          <h3>Current Session</h3>
+          <div class="card-grid">
+            <div class="small-card">
+              <strong>Session Status</strong>
+              <p id="dashboardSessionStatus">Authenticated</p>
+            </div>
+            <div class="small-card">
+              <strong>Session Expiration</strong>
+              <p id="dashboardSessionExpiration">Not available</p>
+            </div>
+          </div>
+          <p class="muted">
+            This dashboard currently supports signing out of the current browser session. Other-session management requires additional backend support.
+          </p>
+          <button type="button" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     ABOUT TAB — EXISTING DISPLAY PRESERVED
+     ======================================================= -->
+
+<section id="about" class="tab" role="tabpanel"
+  aria-labelledby="tab-about" tabindex="0" hidden>
+  <div class="panel">
+    <h2>About the Creator</h2>
+    <p>I am an independent game concept creator working with AI-assisted development tools to turn original game ideas into playable experiments.</p>
+    <p>I currently have six different game concepts planned, each with its own gameplay style, mechanics, and overall experience.</p>
+    <p>I would like to hear from gamers around the world. Please rank these six concepts according to which ones you would most like to play.</p>
+    <p>Your rankings will help me understand what potential players are most interested in seeing developed first.</p>
+    <p>Thank you for supporting independent game development!</p>
+  </div>
+</section>
+
+<!-- =======================================================
+     WORD LIBRARY — EXISTING DISPLAY PRESERVED
+     ======================================================= -->
+
+<section id="wordLibrary" class="tab" role="tabpanel"
+  aria-labelledby="tab-wordLibrary" tabindex="0" hidden>
+  <div class="panel">
+    <h2>Complete Letter-Number Pair Library</h2>
+    <p class="muted">The complete A0–Z9 word reference used by the Account ID minigame.</p>
+    <label for="wordSearch">Search the Word Library</label>
+    <input id="wordSearch" placeholder="Search by word or pair code..." oninput="renderWordLibrary()">
+    <div id="wordLibraryGrid" class="word-grid"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Majestic Delicate Jewel's Playable Game Experiments
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* =========================================================
+   SUPABASE CONFIGURATION — PRESERVED
+   ========================================================= */
+
+const SUPABASE_URL =
+  "https://ehtqrbkueiftlgktghhr.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_rl_lVVkIT2uVmnn5uAikmQ_nizw5HAB";
+
+const ACCOUNT_AUTH_URL =
+  SUPABASE_URL + "/functions/v1/account-auth";
+
+const SITE_STATISTICS_URL =
+  SUPABASE_URL + "/functions/v1/site-statistics";
+
+/*
+  Prompt 6 visit-tracking integration contract.
+  Deploy this Edge Function before expecting visits to be stored:
+  supabase/functions/record-experiment-visit/index.ts
+*/
+const EXPERIMENT_VISIT_TRACKING_URL =
+  SUPABASE_URL + "/functions/v1/record-experiment-visit";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY,
+  {
+    auth: {
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:false
+    }
+  }
+);
+
+/* =========================================================
+   COMPLETE A0-Z9 WORD LIBRARY — PRESERVED
+   ========================================================= */
+
+const WORDS = {
+a:["airplane","apple","alligator","astronaut","anchor","arrow","animal","album","artist","ambulance"],
+b:["banana","butterfly","balloon","bicycle","bear","book","bridge","bottle","bird","basketball"],
+c:["cat","car","computer","castle","camera","candle","chocolate","cloud","crocodile","clock"],
+d:["dog","dolphin","dinosaur","diamond","drum","dragon","desk","donut","duck","doctor"],
+e:["elephant","eagle","engine","envelope","earth","emerald","egg","eraser","elevator","explorer"],
+f:["fish","flower","forest","football","feather","fountain","fire","frog","flag","family"],
+g:["giraffe","guitar","garden","galaxy","grapes","gorilla","glasses","ghost","globe","gold"],
+h:["house","horse","helicopter","hammer","honey","hospital","hat","heart","hamburger","highway"],
+i:["ice","island","igloo","insect","iron","internet","invitation","instrument","ivory","iceberg"],
+j:["jacket","jungle","jellyfish","jewelry","jeep","joystick","juice","journal","judge","jet"],
+k:["kangaroo","kite","keyboard","kitchen","koala","king","kettle","kitten","knife","kayak"],
+l:["lion","lemon","ladder","laptop","lighthouse","leaf","library","lantern","lizard","lock"],
+m:["monkey","mountain","mirror","moon","mushroom","motorcycle","microphone","magnet","mermaid","museum"],
+n:["notebook","necklace","nest","needle","night","newspaper","nose","nurse","noodle","number"],
+o:["orange","ocean","octopus","owl","oven","onion","orchid","ostrich","ornament","oxygen"],
+p:["pineapple","penguin","piano","pencil","planet","pumpkin","parrot","passport","pizza","pyramid"],
+q:["queen","quilt","question","quail","quartz","quarter","quiver","quarry","quest","queue"],
+r:["rabbit","rainbow","robot","rocket","river","rose","refrigerator","ring","ruler","raccoon"],
+s:["snake","sun","star","spaceship","strawberry","school","scissors","sandwich","shark","suitcase"],
+t:["tiger","turtle","telephone","train","table","tomato","telescope","television","tree","trumpet"],
+u:["umbrella","unicorn","uniform","universe","utensil","ukulele","underwear","uranium","underground","umpire"],
+v:["violin","volcano","van","vegetable","village","vase","vampire","vehicle","velvet","vacation"],
+w:["whale","watermelon","window","wolf","waterfall","watch","wallet","wagon","windmill","wizard"],
+x:["xylophone","x-ray","xenon","xylem","xerox","xerus","xenolith","xenophobia","x-axis","Xmas"],
+y:["yacht","yak","yam","yard","yarn","year","yogurt","yolk","yo-yo","yawn"],
+z:["zebra","zoo","zipper","zucchini","zero","zeppelin","zigzag","zombie","zone","zookeeper"]
+};
+
+const PAIR_LIBRARY = [];
+
+Object.entries(WORDS).forEach(([letter,words]) => {
+  words.forEach((word,index) => {
+    PAIR_LIBRARY.push({
+      code:letter.toUpperCase() + index,
+      word
+    });
+  });
+});
+
+/* =========================================================
+   WEBSITE FOUNDATION AND NAVIGATION — PRESERVED
+   ========================================================= */
+
+const VALID_TABS = [
+  "home",
+  "experiments",
+  "contest",
+  "gallery",
+  "stats",
+  "history",
+  "account",
+  "wordLibrary",
+  "about"
+];
+
+function getTabFromHash() {
+  const hash = decodeURIComponent(
+    window.location.hash.replace(/^#/,"")
+  );
+
+  return VALID_TABS.includes(hash) ? hash : "home";
+}
+
+function showTab(tabId,options={}) {
+  if (!VALID_TABS.includes(tabId)) {
+    console.warn("Unknown navigation tab:",tabId);
+    return false;
+  }
+
+  const selectedPanel = document.getElementById(tabId);
+
+  if (!selectedPanel) {
+    console.warn("Navigation panel not found:",tabId);
+    return false;
+  }
+
+  if (tabId !== "experiments" && typeof closeExperimentPlayer === "function") {
+    closeExperimentPlayer();
+  }
+
+  const updateURL = options.updateURL !== false;
+
+  document.querySelectorAll(".tab").forEach(panel => {
+    const isActive = panel.id === tabId;
+    panel.classList.toggle("active",isActive);
+    panel.hidden = !isActive;
+  });
+
+  document.querySelectorAll("#mainNavigation [data-tab]").forEach(button => {
+    const isActive = button.dataset.tab === tabId;
+    button.classList.toggle("active",isActive);
+    button.setAttribute("aria-selected",String(isActive));
+    button.tabIndex = isActive ? 0 : -1;
+  });
+
+  if (updateURL) {
+    const newHash = "#" + tabId;
+    if (window.location.hash !== newHash) {
+      history.pushState({tab:tabId},"",newHash);
+    }
+  }
+
+  if (tabId === "wordLibrary") {
+    renderWordLibrary();
+  }
+
+  const announcement =
+    document.getElementById("navigationAnnouncement");
+
+  if (announcement) {
+    const activeButton = document.querySelector(
+      '#mainNavigation [data-tab="' + tabId + '"]'
+    );
+
+    announcement.textContent =
+      activeButton
+        ? activeButton.textContent + " section opened."
+        : "Section opened.";
+  }
+
+  const activeNavigationButton = document.querySelector(
+    '#mainNavigation [data-tab="' + tabId + '"]'
+  );
+
+  if (activeNavigationButton) {
+    activeNavigationButton.scrollIntoView({
+      behavior:"smooth",
+      block:"nearest",
+      inline:"nearest"
+    });
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+  return true;
+}
+
+document.querySelectorAll("#mainNavigation [data-tab]").forEach(button => {
+  button.addEventListener("click",() => {
+    showTab(button.dataset.tab);
+  });
+});
+
+document.getElementById("mainNavigation").addEventListener("keydown",event => {
+  const buttons = Array.from(
+    document.querySelectorAll("#mainNavigation [data-tab]")
+  );
+
+  const currentIndex = buttons.indexOf(document.activeElement);
+  if (currentIndex === -1) return;
+
+  let nextIndex = currentIndex;
+
+  if (event.key === "ArrowRight") {
+    nextIndex = (currentIndex + 1) % buttons.length;
+  } else if (event.key === "ArrowLeft") {
+    nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+  } else if (event.key === "Home") {
+    nextIndex = 0;
+  } else if (event.key === "End") {
+    nextIndex = buttons.length - 1;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  buttons[nextIndex].focus();
+  showTab(buttons[nextIndex].dataset.tab);
+});
+
+window.addEventListener("popstate",() => {
+  showTab(getTabFromHash(),{updateURL:false});
+});
+
+window.addEventListener("hashchange",() => {
+  const tabId = getTabFromHash();
+  if (tabId !== getActiveTabId()) {
+    showTab(tabId,{updateURL:false});
+  }
+});
+
+function getActiveTabId() {
+  const activeTab = document.querySelector(".tab.active");
+  return activeTab ? activeTab.id : "home";
+}
+
+function initializeNavigation() {
+  const initialTab = getTabFromHash();
+  showTab(initialTab,{updateURL:false});
+
+  if (!window.location.hash ||
+      !VALID_TABS.includes(window.location.hash.substring(1))) {
+    history.replaceState({tab:"home"},"","#home");
+  }
+}
+/* =========================================================
+   NEW HOME SUB-SECTION DATA HELPERS
+   ========================================================= */
+
+/*
+  These functions intentionally display "Not available" until
+  a verified backend source is connected.
+
+  They do not invent experiment records, votes, users, visits,
+  submissions, comments, or statistics.
+*/
+
+function setHomeMetric(elementId,value) {
+  const element = document.getElementById(elementId);
+  if (!element) return;
+
+  if (value === null || value === undefined || value === "") {
+    element.textContent = "Not available";
+    return;
+  }
+
+  if (typeof value === "number" && Number.isFinite(value)) {
+    element.textContent = value.toLocaleString();
+    return;
+  }
+
+  element.textContent = String(value);
+}
+
+function renderHomeExperiments(experiments=[]) {
+  const container = document.getElementById("homeExperimentList");
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!Array.isArray(experiments) || experiments.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "home-experiment-empty";
+    empty.textContent =
+      "No playable game experiments have been published yet.";
+
+    container.appendChild(empty);
+    return;
+  }
+
+  experiments.forEach(experiment => {
+    const card = document.createElement("article");
+    card.className = "small-card";
+
+    const title = document.createElement("h3");
+    title.textContent = experiment.title || "Untitled Experiment";
+
+    const description = document.createElement("p");
+    description.textContent =
+      experiment.description || "No description provided.";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Open Experiment";
+
+    button.addEventListener("click",() => {
+      showTab("experiments");
+    });
+
+    card.append(title,description,button);
+    container.appendChild(card);
+  });
+}
+
+function updateHomeStatistics(statistics={}) {
+  const mapping = {
+    gameVisits:"homeStatGameVisits",
+    registeredPlayers:"homeStatRegisteredPlayers",
+    voters:"homeStatVoters",
+    contestants:"homeStatContestants",
+    submissions:"homeStatSubmissions",
+    commenters:"homeStatCommenters",
+    weeklyVisits:"homeStatWeeklyVisits",
+    weeklyActivePlayers:"homeStatWeeklyPlayers",
+    weeklyNewVotes:"homeStatWeeklyVotes",
+    weeklyComments:"homeStatWeeklyComments"
+  };
+
+  Object.entries(mapping).forEach(([key,elementId]) => {
+    setHomeMetric(elementId,statistics[key]);
+  });
+}
+
+function updateHomeMainEventStatistics(statistics={}) {
+  setHomeMetric(
+    "homeMainEventExperimentCount",
+    statistics.eligibleExperiments
+  );
+
+  setHomeMetric(
+    "homeMainEventVoteCount",
+    statistics.totalVotes
+  );
+
+  setHomeMetric(
+    "homeMainEventVoterCount",
+    statistics.uniqueVoters
+  );
+
+  setHomeMetric(
+    "homeMainEventLeader",
+    statistics.leadingExperiment
+  );
+}
+
+function initializeHomeSubsections() {
+  renderHomeExperiments([]);
+
+  updateHomeStatistics({});
+  updateHomeMainEventStatistics({});
+}
+
+/* =========================================================
+   EXPERIMENTS SECTION — PROMPT 5
+   ========================================================= */
+let playableExperiments=[];
+
+function safeExperimentURL(value){
+  if(typeof value!=="string"||!value.trim())return "";
+  try{const url=new URL(value.trim(),window.location.href);return ["https:","http:"].includes(url.protocol)?url.href:"";}catch(error){return "";}
+}
+
+function normalizeExperiment(record){
+  if(!record||typeof record!=="object"||Array.isArray(record))return null;
+  const title=typeof record.title==="string"?record.title.trim().slice(0,120):"";
+  if(!title)return null;
+  const status=String(record.status||"").trim().toLowerCase();
+  if(record.published!==true&&status!=="published")return null;
+  const tags=Array.isArray(record.tags)?record.tags.filter(x=>typeof x==="string").map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,12):[];
+  const rawDate=record.updatedAt||record.updated_at||"";
+  const parsedDate=rawDate?new Date(rawDate):null;
+  return {
+    id:String(record.id||title).slice(0,120),title,
+    description:typeof record.description==="string"?record.description.trim().slice(0,1200):"",
+    category:typeof record.category==="string"&&record.category.trim()?record.category.trim().slice(0,60):"Uncategorized",
+    tags,playUrl:safeExperimentURL(record.playUrl||record.play_url||record.url),
+    thumbnailUrl:safeExperimentURL(record.thumbnailUrl||record.thumbnail_url||""),
+    updatedAt:parsedDate&&!Number.isNaN(parsedDate.getTime())?parsedDate:null
+  };
+}
+
+function formatExperimentDate(date){
+  if(!(date instanceof Date)||Number.isNaN(date.getTime()))return "Update date not provided";
+  return new Intl.DateTimeFormat(undefined,{year:"numeric",month:"short",day:"numeric"}).format(date);
+}
+
+function updateExperimentCategoryOptions(){
+  const select=document.getElementById("experimentCategoryFilter");if(!select)return;
+  const previous=select.value||"all";
+  const categories=[...new Set(playableExperiments.map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  select.replaceChildren();
+  const all=document.createElement("option");all.value="all";all.textContent="All categories";select.appendChild(all);
+  categories.forEach(category=>{const option=document.createElement("option");option.value=category;option.textContent=category;select.appendChild(option);});
+  select.value=categories.includes(previous)?previous:"all";
+}
+
+function createExperimentCard(experiment){
+  const card=document.createElement("article");card.className="experiment-card";card.dataset.experimentId=experiment.id;
+  const cover=document.createElement("div");cover.className="experiment-cover";cover.setAttribute("aria-hidden","true");
+  if(experiment.thumbnailUrl){
+    const image=document.createElement("img");image.src=experiment.thumbnailUrl;image.alt="";image.loading="lazy";image.referrerPolicy="no-referrer";
+    image.addEventListener("error",()=>{cover.replaceChildren();cover.textContent="🎮";},{once:true});cover.appendChild(image);
+  }else cover.textContent="🎮";
+  const content=document.createElement("div");content.className="experiment-card-content";
+  const title=document.createElement("h4");title.textContent=experiment.title;
+  const description=document.createElement("p");description.className="experiment-description";description.textContent=experiment.description||"No description has been provided for this experiment.";
+  const meta=document.createElement("div");meta.className="experiment-meta";
+  const category=document.createElement("span");category.className="experiment-category";category.textContent=experiment.category;meta.appendChild(category);
+  experiment.tags.forEach(tag=>{const item=document.createElement("span");item.className="experiment-tag";item.textContent=tag;meta.appendChild(item);});
+  const actions=document.createElement("div");actions.className="experiment-card-actions";
+  if(experiment.playUrl){const launch=document.createElement("button");launch.type="button";launch.className="button";launch.textContent="Play Experiment";launch.setAttribute("aria-label","Play "+experiment.title);launch.addEventListener("click",()=>openExperimentPlayer(experiment.id,launch));actions.appendChild(launch);}
+  else{const unavailable=document.createElement("button");unavailable.type="button";unavailable.disabled=true;unavailable.textContent="Playable Build Unavailable";actions.appendChild(unavailable);}
+  const details=document.createElement("details");details.className="experiment-details";
+  const summary=document.createElement("summary");summary.textContent="Experiment details";
+  const updated=document.createElement("p");updated.textContent="Last updated: "+formatExperimentDate(experiment.updatedAt);details.append(summary,updated);
+  content.append(title,description,meta,actions,details);card.append(cover,content);return card;
+}
+function renderExperiments(){
+  const container=document.getElementById("experimentList"),count=document.getElementById("experimentResultsCount");if(!container||!count)return;
+  const query=(document.getElementById("experimentSearch")?.value||"").trim().toLowerCase();
+  const category=document.getElementById("experimentCategoryFilter")?.value||"all";
+  const sort=document.getElementById("experimentSort")?.value||"newest";
+  let matching=playableExperiments.filter(item=>{
+    const haystack=[item.title,item.description,item.category,...item.tags].join(" ").toLowerCase();
+    return(!query||haystack.includes(query))&&(category==="all"||item.category===category);
+  });
+  matching.sort((a,b)=>{
+    if(sort==="title-asc")return a.title.localeCompare(b.title);
+    if(sort==="title-desc")return b.title.localeCompare(a.title);
+    const at=a.updatedAt?a.updatedAt.getTime():0,bt=b.updatedAt?b.updatedAt.getTime():0;
+    return sort==="oldest"?at-bt:bt-at;
+  });
+  count.textContent=matching.length+(matching.length===1?" experiment":" experiments");container.replaceChildren();
+  if(!matching.length){
+    const empty=document.createElement("div");empty.className="experiment-empty-state";
+    const heading=document.createElement("h3"),message=document.createElement("p");
+    if(!playableExperiments.length){heading.textContent="No playable game experiments have been published yet.";message.textContent="Published experiments will appear here when they become available.";}
+    else{heading.textContent="No matching experiments found.";message.textContent="Try another search term or change the category filter.";}
+    empty.append(heading,message);container.appendChild(empty);return;
+  }
+  matching.forEach(item=>container.appendChild(createExperimentCard(item)));
+}
+
+/* =========================================================
+   GAME PLAYER + VISIT TRACKING — PROMPT 6
+   ========================================================= */
+let activePlayerExperimentId = null;
+let playerReturnFocusElement = null;
+let activePlayerFrame = null;
+
+function createExperimentEventId(){
+  if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
+  return "visit-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,14);
+}
+
+function setExperimentPlayerStatus(message,state="info"){
+  const status=document.getElementById("experimentPlayerStatus");
+  if(!status)return;
+  status.textContent=message;
+  status.dataset.state=state;
+}
+
+async function recordExperimentVisit(experiment){
+  if(!experiment||!experiment.id)return false;
+  const event={
+    event_id:createExperimentEventId(),
+    experiment_id:experiment.id,
+    event_type:"player_launch",
+    launched_at:new Date().toISOString()
+  };
+  try{
+    const response=await fetch(EXPERIMENT_VISIT_TRACKING_URL,{
+      method:"POST",
+      mode:"cors",
+      credentials:"omit",
+      keepalive:true,
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_PUBLISHABLE_KEY
+      },
+      body:JSON.stringify(event)
+    });
+    let result=null;
+    try{result=await response.json();}catch(error){result=null;}
+    if(!response.ok||!result||result.ok!==true){
+      setExperimentPlayerStatus("The game is open, but the visit could not be confirmed by the tracking service. No visit total is being claimed.","error");
+      return false;
+    }
+    setExperimentPlayerStatus("Game opened. The tracking service confirmed this launch.","success");
+    return true;
+  }catch(error){
+    setExperimentPlayerStatus("The game is open, but visit tracking is not available. The tracking Edge Function may not be deployed or reachable.","error");
+    return false;
+  }
+}
+
+function closeExperimentPlayer(){
+  const overlay=document.getElementById("experimentPlayer");
+  const stage=document.getElementById("experimentPlayerStage");
+  const external=document.getElementById("experimentPlayerExternal");
+  if(!overlay)return;
+  overlay.hidden=true;
+  if(stage)stage.replaceChildren();
+  if(external){external.hidden=true;external.removeAttribute("href");}
+  activePlayerFrame=null;
+  activePlayerExperimentId=null;
+  document.body.style.overflow="";
+  if(playerReturnFocusElement&&typeof playerReturnFocusElement.focus==="function")playerReturnFocusElement.focus();
+  playerReturnFocusElement=null;
+}
+
+function openExperimentPlayer(experimentId,launchElement){
+  const experiment=playableExperiments.find(item=>item.id===String(experimentId));
+  if(!experiment||!experiment.playUrl){
+    console.warn("Cannot launch an unavailable experiment.",experimentId);
+    return false;
+  }
+  const overlay=document.getElementById("experimentPlayer");
+  const title=document.getElementById("experimentPlayerTitle");
+  const stage=document.getElementById("experimentPlayerStage");
+  const external=document.getElementById("experimentPlayerExternal");
+  if(!overlay||!title||!stage||!external)return false;
+
+  /* Revalidate immediately before assigning a URL to the player. */
+  const playableURL=safeExperimentURL(experiment.playUrl);
+  if(!playableURL){
+    setExperimentPlayerStatus("This experiment has an invalid playable URL and cannot be opened.","error");
+    return false;
+  }
+
+  playerReturnFocusElement=launchElement||document.activeElement;
+  activePlayerExperimentId=experiment.id;
+  title.textContent=experiment.title;
+  stage.replaceChildren();
+  external.href=playableURL;
+  external.hidden=false;
+  setExperimentPlayerStatus("Launching the game. If it does not appear, use Open in New Tab; some game hosts block embedding.","info");
+
+  const frame=document.createElement("iframe");
+  frame.className="experiment-player-frame";
+  frame.title=experiment.title+" playable game";
+  frame.src=playableURL;
+  frame.loading="eager";
+  frame.referrerPolicy="no-referrer";
+  frame.setAttribute("allow","fullscreen; autoplay; gamepad");
+  frame.setAttribute("sandbox","allow-scripts allow-forms allow-pointer-lock allow-popups allow-downloads allow-modals");
+  frame.addEventListener("load",()=>{
+    if(activePlayerFrame===frame){
+      const currentStatus=document.getElementById("experimentPlayerStatus");
+      if(!currentStatus||currentStatus.dataset.state!=="error"){
+        setExperimentPlayerStatus("The game frame finished loading. If the game host prevents embedding, open it in a new tab.","info");
+      }
+    }
+  },{once:true});
+  activePlayerFrame=frame;
+  stage.appendChild(frame);
+  overlay.hidden=false;
+  document.body.style.overflow="hidden";
+  document.getElementById("closeExperimentPlayer")?.focus();
+
+  /* A visit event is attempted only after the user explicitly launches the game. */
+  recordExperimentVisit(experiment);
+  return true;
+}
+
+function initializeExperimentPlayer(){
+  document.getElementById("closeExperimentPlayer")?.addEventListener("click",closeExperimentPlayer);
+  const overlay=document.getElementById("experimentPlayer");
+  overlay?.addEventListener("click",event=>{if(event.target===overlay)closeExperimentPlayer();});
+  document.addEventListener("keydown",event=>{
+    if(!overlay||overlay.hidden)return;
+    if(event.key==="Escape"){closeExperimentPlayer();return;}
+    if(event.key==="Tab"){
+      const focusable=[...overlay.querySelectorAll('a[href]:not([hidden]),button:not([disabled]):not([hidden]),iframe')].filter(element=>element.offsetParent!==null);
+      if(!focusable.length){event.preventDefault();return;}
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    }
+  });
+}
+window.openExperimentPlayer=openExperimentPlayer;
+window.closeExperimentPlayer=closeExperimentPlayer;
+
+/* Provide verified public records through this integration point when a publishing source is available. */
+function setPlayableExperiments(records){
+  playableExperiments=Array.isArray(records)?records.map(normalizeExperiment).filter(Boolean):[];
+  updateExperimentCategoryOptions();renderExperiments();renderHomeExperiments(playableExperiments);
+}
+window.setPlayableExperiments=setPlayableExperiments;
+
+function initializeExperimentsSection(){
+  document.getElementById("experimentSearch")?.addEventListener("input",renderExperiments);
+  document.getElementById("experimentCategoryFilter")?.addEventListener("change",renderExperiments);
+  document.getElementById("experimentSort")?.addEventListener("change",renderExperiments);
+  document.getElementById("clearExperimentFilters")?.addEventListener("click",()=>{
+    const search=document.getElementById("experimentSearch"),category=document.getElementById("experimentCategoryFilter"),sort=document.getElementById("experimentSort");
+    if(search)search.value="";if(category)category.value="all";if(sort)sort.value="newest";renderExperiments();search?.focus();
+  });
+  setPlayableExperiments([]);
+  initializeExperimentPlayer();
+}
+
+
+/* =========================================================
+   CONTEST FRAMEWORK — PROMPT 7
+   ========================================================= */
+let publishedContests=[];
+
+const CONTEST_STATUSES=["upcoming","active","voting","completed","archived"];
+const CONTEST_TYPES=["main_event","concept_making"];
+
+function normalizeContestDate(value){
+  if(typeof value!=="string"&&typeof value!=="number"&&!(value instanceof Date))return null;
+  const date=new Date(value);
+  return Number.isNaN(date.getTime())?null:date;
+}
+
+function normalizeContest(record){
+  if(!record||typeof record!=="object"||Array.isArray(record))return null;
+  const title=typeof record.title==="string"?record.title.trim().slice(0,120):"";
+  const id=typeof record.id==="string"||typeof record.id==="number"?String(record.id).trim().slice(0,120):"";
+  const type=String(record.type||record.contest_type||"").trim().toLowerCase();
+  const status=String(record.status||"").trim().toLowerCase();
+  if(!id||!title||!CONTEST_TYPES.includes(type)||!CONTEST_STATUSES.includes(status))return null;
+  if(record.published!==true)return null;
+  const rawCategories=Array.isArray(record.categories)?record.categories:(record.category?[record.category]:[]);
+  const categories=rawCategories
+    .filter(value=>typeof value==="string")
+    .map(value=>value.trim().slice(0,50))
+    .filter(Boolean)
+    .slice(0,12);
+  const description=typeof record.description==="string"?record.description.trim().slice(0,3000):"";
+  const rules=typeof record.rules==="string"?record.rules.trim().slice(0,5000):"";
+  const eligibility=typeof record.eligibility==="string"?record.eligibility.trim().slice(0,3000):"";
+  const submissionGuidelines=typeof record.submission_guidelines==="string"?record.submission_guidelines.trim().slice(0,5000):
+    (typeof record.submissionGuidelines==="string"?record.submissionGuidelines.trim().slice(0,5000):"");
+  return {
+    id,title,type,status,description,categories,rules,eligibility,submissionGuidelines,
+    startAt:normalizeContestDate(record.startAt||record.start_at),
+    endAt:normalizeContestDate(record.endAt||record.end_at),
+    submissionStartAt:normalizeContestDate(record.submissionStartAt||record.submission_starts_at),
+    submissionEndAt:normalizeContestDate(record.submissionEndAt||record.submission_ends_at),
+    votingStartAt:normalizeContestDate(record.votingStartAt||record.voting_start_at),
+    votingEndAt:normalizeContestDate(record.votingEndAt||record.voting_end_at)
+  };
+}
+
+function formatContestDate(date){
+  if(!(date instanceof Date)||Number.isNaN(date.getTime()))return "Not provided";
+  return new Intl.DateTimeFormat(undefined,{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(date);
+}
+
+function createContestMetaRow(label,value){
+  const row=document.createElement("div");
+  const term=document.createElement("dt");
+  const description=document.createElement("dd");
+  term.textContent=label;
+  description.textContent=value;
+  row.append(term,description);
+  return row;
+}
+
+function createContestCard(contest){
+  const card=document.createElement("article");
+  card.className="contest-instance-card";
+  card.dataset.contestId=contest.id;
+
+  const status=document.createElement("span");
+  status.className="contest-status";
+  status.dataset.status=contest.status;
+  status.textContent=contest.status.replaceAll("_"," ");
+
+  const title=document.createElement("h4");
+  title.textContent=contest.title;
+  card.append(status,title);
+
+  if(contest.description){
+    const description=document.createElement("p");
+    description.className="contest-instance-description";
+    description.textContent=contest.description;
+    card.appendChild(description);
+  }
+
+  const metadata=document.createElement("dl");
+  metadata.className="contest-instance-meta";
+  metadata.append(
+    createContestMetaRow("Contest period",contest.startAt||contest.endAt?
+      formatContestDate(contest.startAt)+" – "+formatContestDate(contest.endAt):"Not provided")
+  );
+  if(contest.type==="concept_making"){
+    metadata.appendChild(createContestMetaRow("Submission period",contest.submissionStartAt||contest.submissionEndAt?
+      formatContestDate(contest.submissionStartAt)+" – "+formatContestDate(contest.submissionEndAt):"Not provided"));
+  }
+  metadata.appendChild(createContestMetaRow("Voting period",contest.votingStartAt||contest.votingEndAt?
+    formatContestDate(contest.votingStartAt)+" – "+formatContestDate(contest.votingEndAt):"Not provided"));
+  card.appendChild(metadata);
+
+  if(contest.categories.length){
+    const tags=document.createElement("div");
+    tags.className="contest-tag-list";
+    tags.setAttribute("aria-label","Contest categories");
+    contest.categories.forEach(category=>{
+      const tag=document.createElement("span");
+      tag.className="contest-tag";
+      tag.textContent=category;
+      tags.appendChild(tag);
+    });
+    card.appendChild(tags);
+  }
+
+  if(contest.eligibility){
+    const eligibility=document.createElement("div");
+    eligibility.className="contest-detail-block";
+    const heading=document.createElement("strong");heading.textContent="Eligibility";
+    const content=document.createElement("span");content.textContent=contest.eligibility;
+    eligibility.append(heading,content);card.appendChild(eligibility);
+  }
+  if(contest.submissionGuidelines){
+    const guidelines=document.createElement("div");
+    guidelines.className="contest-detail-block";
+    const heading=document.createElement("strong");heading.textContent="Submission guidelines";
+    const content=document.createElement("span");content.textContent=contest.submissionGuidelines;
+    guidelines.append(heading,content);card.appendChild(guidelines);
+  }
+  if(contest.rules){
+    const rules=document.createElement("p");
+    rules.className="contest-rules";
+    rules.textContent="Rules: "+contest.rules;
+    card.appendChild(rules);
+  }
+  if(contest.type==="concept_making"){
+    const stats=conceptSubmissionStatsByContest.get(contest.id);
+    if(stats){
+      const counts=document.createElement("div");
+      counts.className="concept-submission-stats";
+      const submissions=document.createElement("span");
+      submissions.textContent=stats.submission_count+" submission(s)";
+      const contestants=document.createElement("span");
+      contestants.textContent=stats.contestant_count+" contestant(s)";
+      counts.append(submissions,contestants);
+      card.appendChild(counts);
+    }
+  }
+  return card;
+}
+
+function getFilteredContests(){
+  const query=(document.getElementById("contestSearch")?.value||"").trim().toLowerCase();
+  const statusFilter=document.getElementById("contestStatusFilter")?.value||"all";
+  return publishedContests.filter(contest=>{
+    if(statusFilter!=="all"&&contest.status!==statusFilter)return false;
+    if(!query)return true;
+    const searchable=[contest.title,contest.description,contest.type,...contest.categories].join(" ").toLowerCase();
+    return searchable.includes(query);
+  });
+}
+
+function renderContestList(containerId,contests,type,emptyMessage){
+  const container=document.getElementById(containerId);
+  if(!container)return;
+  container.replaceChildren();
+  const matching=contests.filter(contest=>contest.type===type);
+  if(!matching.length){
+    const empty=document.createElement("div");
+    empty.className="contest-empty-state";
+    empty.textContent=emptyMessage;
+    container.appendChild(empty);
+    return;
+  }
+  matching.forEach(contest=>container.appendChild(createContestCard(contest)));
+}
+
+function renderContests(){
+  const filtered=getFilteredContests();
+  const count=document.getElementById("contestResultCount");
+  if(count){
+    count.textContent=filtered.length+" published "+(filtered.length===1?"contest":"contests");
+  }
+  renderContestList(
+    "contestMainEventList",filtered,"main_event",
+    "No matching Main Event contest instances are currently published."
+  );
+  renderContestList(
+    "contestConceptList",filtered,"concept_making",
+    "No matching Concept Making Contest instances are currently published."
+  );
+}
+
+/* Supply only trusted, published contest records from a future backend/admin source. */
+function setContests(records){
+  const seen=new Set();
+  publishedContests=(Array.isArray(records)?records:[])
+    .map(normalizeContest)
+    .filter(contest=>{
+      if(!contest||seen.has(contest.id))return false;
+      seen.add(contest.id);
+      return true;
+    });
+  renderContests();
+}
+window.setContests=setContests;
+
+const CONCEPT_MAKING_CONTEST_URL=SUPABASE_URL+"/functions/v1/concept-making-contest";
+
+async function loadConceptMakingContests(){
+  const status=document.getElementById("conceptContestLoadStatus");
+  if(status)status.textContent="Loading published Concept Making Contest information…";
+  try{
+    const response=await fetch(CONCEPT_MAKING_CONTEST_URL,{
+      method:"GET",
+      headers:{"apikey":SUPABASE_PUBLISHABLE_KEY},
+      cache:"no-store"
+    });
+    const result=await response.json();
+    if(!response.ok||result.ok!==true)throw new Error(result.error||"Could not load contest information.");
+    const records=Array.isArray(result.contests)?result.contests:[];
+    const normalized=records.map(record=>({...record,type:"concept_making"}));
+    setContests([...publishedContests.filter(contest=>contest.type!=="concept_making"),...normalized]);
+    renderConceptSubmissionControls();
+    if(status)status.textContent=records.length?
+      "Showing "+records.length+" verified published Concept Making Contest record(s).":
+      "No official Concept Making Contest has been published yet. Eligibility requirements and submission instructions will appear here when announced.";
+  }catch(error){
+    if(status)status.textContent="Published Concept Making Contest information is temporarily unavailable. Please try refreshing the page.";
+    console.error("Concept Making Contest load error:",error);
+  }
+}
+
+const CONCEPT_MAKING_SUBMISSIONS_URL=SUPABASE_URL+"/functions/v1/concept-making-submissions";
+let conceptSubmissionStatsByContest=new Map();
+let conceptSubmissionOpenByContest=new Map();
+let conceptMySubmissions=[];
+
+function setConceptSubmissionStatus(message,type=""){
+  const node=document.getElementById("conceptSubmissionStatus");
+  if(!node)return;
+  node.textContent=message;
+  node.className=type;
+}
+
+function renderConceptSubmissionControls(){
+  const form=document.getElementById("conceptSubmissionForm");
+  const loginNotice=document.getElementById("conceptSubmissionLoginNotice");
+  const select=document.getElementById("conceptSubmissionContest");
+  const submit=document.getElementById("conceptSubmissionSubmit");
+  if(!form||!select)return;
+  const loggedIn=!!currentSession?.access_token;
+  form.hidden=!loggedIn;
+  if(loginNotice)loginNotice.hidden=loggedIn;
+  const openContests=publishedContests.filter(contest=>
+    contest.type==="concept_making"&&conceptSubmissionOpenByContest.get(contest.id)===true
+  );
+  const previous=select.value;
+  select.replaceChildren();
+  const placeholder=document.createElement("option");
+  placeholder.value="";
+  placeholder.textContent=openContests.length?"Choose a contest":"No contests are accepting submissions right now";
+  select.appendChild(placeholder);
+  openContests.forEach(contest=>{
+    const option=document.createElement("option");
+    option.value=contest.id;
+    option.textContent=contest.title;
+    select.appendChild(option);
+  });
+  select.disabled=!openContests.length;
+  if(openContests.some(contest=>contest.id===previous))select.value=previous;
+  if(submit)submit.disabled=!loggedIn||!openContests.length;
+  if(!loggedIn)setConceptSubmissionStatus("Sign in with your registered player account to submit a concept.");
+  else if(!openContests.length)setConceptSubmissionStatus("No published Concept Making Contest is currently within its submission period.");
+  else setConceptSubmissionStatus("Choose an open contest and complete the concept details.");
+}
+
+function renderMyConceptSubmissions(){
+  const root=document.getElementById("conceptMySubmissions");
+  if(!root)return;
+  root.replaceChildren();
+  if(!currentSession?.access_token){
+    const empty=document.createElement("div");empty.className="contest-empty-state";
+    empty.textContent="Sign in to view your private submissions.";root.appendChild(empty);return;
+  }
+  if(!conceptMySubmissions.length){
+    const empty=document.createElement("div");empty.className="contest-empty-state";
+    empty.textContent="You have not submitted any concepts yet.";root.appendChild(empty);return;
+  }
+  conceptMySubmissions.forEach(submission=>{
+    const item=document.createElement("article");item.className="concept-submission-item";
+    const title=document.createElement("strong");title.textContent=submission.title;
+    const contest=publishedContests.find(record=>record.id===submission.contest_id);
+    const meta=document.createElement("p");
+    meta.textContent=(contest?.title||"Concept Making Contest")+" · "+(submission.status||"submitted")+" · "+new Date(submission.submitted_at).toLocaleString();
+    const description=document.createElement("p");description.textContent=submission.description;
+    item.append(title,meta,description);root.appendChild(item);
+  });
+}
+
+async function loadConceptMakingSubmissionData(){
+  setConceptSubmissionStatus("Loading submission availability…");
+  const headers={"apikey":SUPABASE_PUBLISHABLE_KEY};
+  if(currentSession?.access_token)headers.Authorization="Bearer "+currentSession.access_token;
+  try{
+    const response=await fetch(CONCEPT_MAKING_SUBMISSIONS_URL,{method:"GET",headers,cache:"no-store"});
+    const result=await response.json();
+    if(!response.ok||result.ok!==true)throw new Error(result.error||"Could not load submission information.");
+    conceptSubmissionStatsByContest=new Map();
+    conceptSubmissionOpenByContest=new Map();
+    (Array.isArray(result.contests)?result.contests:[]).forEach(contest=>{
+      conceptSubmissionStatsByContest.set(contest.id,{
+        submission_count:Number(contest.submission_count)||0,
+        contestant_count:Number(contest.contestant_count)||0
+      });
+      conceptSubmissionOpenByContest.set(contest.id,contest.submission_open===true);
+    });
+    conceptMySubmissions=Array.isArray(result.my_submissions)?result.my_submissions:[];
+    renderContests();
+    renderConceptSubmissionControls();
+    renderMyConceptSubmissions();
+  }catch(error){
+    setConceptSubmissionStatus("Submission information is temporarily unavailable. Please refresh and try again.","error");
+    console.error("Concept submission overview error:",error);
+  }
+}
+
+async function submitConceptMakingSubmission(event){
+  event.preventDefault();
+  const form=event.currentTarget;
+  const submit=document.getElementById("conceptSubmissionSubmit");
+  if(!currentSession?.access_token){
+    setConceptSubmissionStatus("Sign in with your registered player account before submitting.","error");return;
+  }
+  if(!form.reportValidity())return;
+  const payload={
+    contest_id:document.getElementById("conceptSubmissionContest").value,
+    title:document.getElementById("conceptSubmissionTitle").value,
+    tagline:document.getElementById("conceptSubmissionTagline").value,
+    description:document.getElementById("conceptSubmissionDescription").value,
+    genre:document.getElementById("conceptSubmissionGenre").value,
+    gameplay_mechanics:document.getElementById("conceptSubmissionMechanics").value,
+    target_platform:document.getElementById("conceptSubmissionPlatform").value
+  };
+  if(submit)submit.disabled=true;
+  let finalStatusMessage="";
+  let finalStatusType="";
+  setConceptSubmissionStatus("Submitting your concept securely…");
+  try{
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error)throw error;
+    currentSession=data.session;
+    if(!currentSession?.access_token)throw new Error("Your session has expired. Sign in again.");
+    const response=await fetch(CONCEPT_MAKING_SUBMISSIONS_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+currentSession.access_token},
+      body:JSON.stringify(payload)
+    });
+    const result=await response.json();
+    if(!response.ok||result.ok!==true)throw new Error(result.error||"Your concept could not be submitted.");
+    form.reset();
+    finalStatusMessage="Your concept was successfully submitted and securely recorded.";
+    finalStatusType="success";
+    await loadConceptMakingSubmissionData();
+  }catch(error){
+    finalStatusMessage=error.message||"Your concept could not be submitted. Please try again.";
+    finalStatusType="error";
+  }finally{
+    renderConceptSubmissionControls();
+    if(submit)submit.disabled=!currentSession?.access_token||!Array.from(conceptSubmissionOpenByContest.values()).some(Boolean);
+    if(finalStatusMessage)setConceptSubmissionStatus(finalStatusMessage,finalStatusType);
+  }
+}
+
+function initializeConceptSubmissionSystem(){
+  document.getElementById("conceptSubmissionForm")?.addEventListener("submit",submitConceptMakingSubmission);
+  renderConceptSubmissionControls();
+  renderMyConceptSubmissions();
+}
+
+function initializeContestFramework(){
+  document.getElementById("contestSearch")?.addEventListener("input",renderContests);
+  document.getElementById("contestStatusFilter")?.addEventListener("change",renderContests);
+  document.getElementById("clearContestFilters")?.addEventListener("click",()=>{
+    const search=document.getElementById("contestSearch");
+    const status=document.getElementById("contestStatusFilter");
+    if(search)search.value="";
+    if(status)status.value="all";
+    renderContests();
+    search?.focus();
+  });
+  setContests([]);
+  loadConceptMakingContests();
+}
+
+/* =========================================================
+   MAIN EVENT VOTING — PROMPT 8
+   ========================================================= */
+const MAIN_EVENT_VOTING_URL=SUPABASE_URL+"/functions/v1/main-event-voting";
+let mainEventVotingContests=[];
+let mainEventVotingLoading=false;
+let mainEventWeeklyPeriodStart=null;
+let mainEventWeeklyPeriodEnd=null;
+let mainEventWeeklyPeriodLabel="Monday–Sunday (UTC)";
+function setMainEventVotingStatus(message,type="info"){
+  const node=document.getElementById("mainEventVotingStatus");
+  if(!node)return;
+  node.textContent=message;
+  node.className="main-event-vote-status"+(type==="error"?" error":type==="success"?" success":"");
+}
+function updateMainEventRankControls(card){
+  const selects=Array.from(card.querySelectorAll("select[data-rank-select]"));
+  const selectedValues=selects.map(select=>select.value).filter(Boolean);
+  selects.forEach(select=>{
+    Array.from(select.options).forEach(option=>{
+      if(!option.value)return;
+      option.disabled=selectedValues.includes(option.value)&&option.value!==select.value;
+    });
+  });
+  const submit=card.querySelector("button[data-submit-ranking]");
+  if(submit){
+    const complete=selects.length>0&&selects.every(select=>select.value!=="")&&new Set(selectedValues).size===selects.length;
+    submit.disabled=!complete||!currentSession?.access_token||!card.dataset.votingOpen||card.dataset.hasRanked==="true";
+  }
+}
+function renderMainEventVoting(){
+  const root=document.getElementById("mainEventVotingContests");
+  if(!root)return;
+  root.replaceChildren();
+  if(mainEventVotingLoading){setMainEventVotingStatus("Loading verified Main Event ranking data…");return;}
+  if(!mainEventVotingContests.length){
+    setMainEventVotingStatus("No published Main Event ranking records are currently available. No experiments or statistics have been fabricated.");
+    return;
+  }
+  const loggedIn=!!(currentSession&&currentSession.access_token);
+  mainEventVotingContests.forEach(contest=>{
+    const card=document.createElement("article");card.className="main-event-vote-contest";
+    card.dataset.votingOpen=contest.voting_open?"true":"";
+    card.dataset.hasRanked=contest.has_ranked?"true":"false";
+    const title=document.createElement("h4");title.textContent=contest.title;card.appendChild(title);
+    if(contest.description){const p=document.createElement("p");p.className="main-event-voting-intro";p.textContent=contest.description;card.appendChild(p);}
+    const timing=document.createElement("p");timing.className="main-event-voting-note";
+    timing.textContent="Ranking period: "+(contest.voting_starts_at?new Date(contest.voting_starts_at).toLocaleString():"Not scheduled")+" – "+(contest.voting_ends_at?new Date(contest.voting_ends_at).toLocaleString():"Not scheduled");card.appendChild(timing);
+    const rules=document.createElement("p");rules.className="main-event-voting-note";rules.textContent=contest.rules||"One complete ranking per registered player account. Rankings cannot be changed or withdrawn.";card.appendChild(rules);
+    const choices=Array.isArray(contest.experiments)?contest.experiments:[];
+    if(!choices.length){const empty=document.createElement("p");empty.className="contest-empty-state";empty.textContent="No published experiments are currently marked eligible for this contest.";card.appendChild(empty);}
+    const rankingHeading=document.createElement("h5");rankingHeading.textContent="Overall Main Event ranking — lowest to highest total points";card.appendChild(rankingHeading);
+    const instruction=document.createElement("p");instruction.className="main-event-voting-note";instruction.textContent=choices.length?"Assign a different priority position to every experiment. Position 1 is lowest priority (+1 point); position "+choices.length+" is highest priority (+"+choices.length+" points).":"There are no eligible experiments to rank yet.";card.appendChild(instruction);
+    choices.forEach(experiment=>{
+      const row=document.createElement("div");row.className="main-event-vote-choice";
+      const info=document.createElement("div");const heading=document.createElement("h5");heading.textContent=experiment.title;info.appendChild(heading);
+      if(experiment.description){const p=document.createElement("p");p.textContent=experiment.description;info.appendChild(p);}
+      const meta=document.createElement("p");meta.textContent="Category: "+(experiment.category||"Uncategorized")+(Array.isArray(experiment.tags)&&experiment.tags.length?" · "+experiment.tags.join(", "):"");info.appendChild(meta);
+      const score=document.createElement("p");score.className="main-event-voting-score";score.textContent="Total priority points: "+Number(experiment.total_points||0)+" · Submitted rankings: "+Number(experiment.total_rankings||0);info.appendChild(score);
+      if(experiment.play_url){const link=document.createElement("a");link.href=experiment.play_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open playable experiment";info.appendChild(link);}
+      row.appendChild(info);
+      const priorityWrap=document.createElement("label");priorityWrap.className="main-event-rank-control";
+      const priorityLabel=document.createElement("span");priorityLabel.textContent="Your priority";priorityWrap.appendChild(priorityLabel);
+      const select=document.createElement("select");select.dataset.rankSelect="true";select.dataset.experimentId=experiment.id;
+      select.setAttribute("aria-label","Choose priority for "+experiment.title);
+      const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose position";select.appendChild(placeholder);
+      for(let position=1;position<=choices.length;position++){
+        const option=document.createElement("option");option.value=String(position);option.textContent="+"+position+(position===1?" — lowest":position===choices.length?" — highest":"");select.appendChild(option);
+      }
+      select.disabled=!loggedIn||!contest.voting_open||contest.has_ranked;
+      select.addEventListener("change",()=>updateMainEventRankControls(card));
+      priorityWrap.appendChild(select);row.appendChild(priorityWrap);card.appendChild(row);
+    });
+    const submit=document.createElement("button");submit.type="button";submit.className="primary main-event-submit-ranking";submit.dataset.submitRanking="true";
+    submit.textContent=contest.has_ranked?"Ranking already submitted":(contest.voting_open?"Submit complete ranking":"Ranking period closed");
+    submit.disabled=!loggedIn||!contest.voting_open||contest.has_ranked||!choices.length;
+    submit.addEventListener("click",()=>submitMainEventRanking(contest.id,card,submit));card.appendChild(submit);
+    const weeklyHeading=document.createElement("h5");weeklyHeading.textContent="This week's priority statistics — lowest to highest";card.appendChild(weeklyHeading);
+    const weeklyNote=document.createElement("p");weeklyNote.className="main-event-voting-note";weeklyNote.textContent="Week: "+(mainEventWeeklyPeriodLabel||"Monday–Sunday (UTC)")+" · "+(mainEventWeeklyPeriodStart?new Date(mainEventWeeklyPeriodStart).toLocaleDateString("en-GB",{timeZone:"UTC"}):"")+(mainEventWeeklyPeriodEnd?" to "+new Date(new Date(mainEventWeeklyPeriodEnd).getTime()-1).toLocaleDateString("en-GB",{timeZone:"UTC"}):"");card.appendChild(weeklyNote);
+    const weeklyList=document.createElement("ol");weeklyList.className="main-event-weekly-list";
+    (Array.isArray(contest.weekly_statistics)?contest.weekly_statistics:[]).forEach(item=>{
+      const li=document.createElement("li");
+      const name=document.createElement("strong");name.textContent=item.title;
+      const details=document.createElement("span");details.textContent=Number(item.weekly_points||0)+" priority points · "+Number(item.weekly_rankings||0)+" ranking(s) · "+Number(item.weekly_highest_priority_count||0)+" highest-priority placement(s)";
+      li.append(name,details);weeklyList.appendChild(li);
+    });
+    if(!weeklyList.children.length){const li=document.createElement("li");li.textContent="No eligible experiments are available for weekly statistics.";weeklyList.appendChild(li);}
+    card.appendChild(weeklyList);
+    if(contest.has_ranked){const note=document.createElement("p");note.className="main-event-voting-note";note.textContent="Our records confirm that your account has already submitted a complete ranking in this contest. It cannot be changed or withdrawn.";card.appendChild(note);}
+    else if(!loggedIn){const note=document.createElement("p");note.className="main-event-voting-note";note.textContent="Sign in to a registered player account to rank the experiments.";card.appendChild(note);}
+    updateMainEventRankControls(card);
+    root.appendChild(card);
+  });
+  setMainEventVotingStatus("Showing "+mainEventVotingContests.length+" verified published Main Event contest record(s), with complete ranked ballots and aggregate priority statistics. Voter identities remain private.");
+}
+async function loadMainEventVoting(){
+  mainEventVotingLoading=true;renderMainEventVoting();
+  try{
+    const headers={"apikey":SUPABASE_PUBLISHABLE_KEY};
+    const {data}=await supabaseClient.auth.getSession();
+    currentSession=data.session||currentSession;
+    if(currentSession?.access_token)headers.Authorization="Bearer "+currentSession.access_token;
+    const response=await fetch(MAIN_EVENT_VOTING_URL,{method:"GET",headers,cache:"no-store"});
+    const result=await response.json();
+    if(!response.ok||result.ok!==true)throw new Error(result.error||"Could not load Main Event voting data.");
+    mainEventVotingContests=Array.isArray(result.contests)?result.contests:[];
+    mainEventWeeklyPeriodStart=result.weekly_period_start||null;
+    mainEventWeeklyPeriodEnd=result.weekly_period_end||null;
+    mainEventWeeklyPeriodLabel=result.weekly_period_label||"Monday–Sunday (UTC)";
+    const mainEventRecords=mainEventVotingContests.map(c=>({id:c.id,title:c.title,type:"main_event",status:c.status,published:true,description:c.description,rules:c.rules,start_at:c.starts_at,end_at:c.ends_at,voting_start_at:c.voting_starts_at,voting_end_at:c.voting_ends_at}));
+    setContests([...publishedContests.filter(c=>c.type!=="main_event"),...mainEventRecords]);
+    renderMainEventWeeklyStatistics();
+    mainEventVotingLoading=false;renderMainEventVoting();
+  }catch(error){mainEventVotingContests=[];mainEventVotingLoading=false;renderMainEventVoting();renderMainEventWeeklyStatistics();setMainEventVotingStatus(error.message||"Main Event ranking data is unavailable.","error");}
+}
+function renderMainEventWeeklyStatistics(){
+  const root=document.getElementById("mainEventWeeklyStatistics");
+  if(!root)return;
+  root.replaceChildren();
+  if(!mainEventVotingContests.length){
+    const empty=document.createElement("p");empty.className="muted";empty.textContent="No published Main Event statistics are currently available.";root.appendChild(empty);return;
+  }
+  mainEventVotingContests.forEach(contest=>{
+    const section=document.createElement("section");section.className="main-event-weekly-contest";
+    const heading=document.createElement("h4");heading.textContent=contest.title;section.appendChild(heading);
+    const period=document.createElement("p");period.className="main-event-voting-note";
+    period.textContent="Reporting period: "+mainEventWeeklyPeriodLabel+" · "+(mainEventWeeklyPeriodStart?new Date(mainEventWeeklyPeriodStart).toLocaleDateString("en-GB",{timeZone:"UTC"}):"")+" to "+(mainEventWeeklyPeriodEnd?new Date(new Date(mainEventWeeklyPeriodEnd).getTime()-1).toLocaleDateString("en-GB",{timeZone:"UTC"}):"");
+    section.appendChild(period);
+    const list=document.createElement("ol");list.className="main-event-weekly-list";
+    (Array.isArray(contest.weekly_statistics)?contest.weekly_statistics:[]).forEach(item=>{
+      const li=document.createElement("li");
+      const name=document.createElement("strong");name.textContent=item.title;
+      const count=document.createElement("span");count.textContent=Number(item.weekly_points||0)+" priority point(s) · "+Number(item.weekly_rankings||0)+" ranking(s) · "+Number(item.weekly_highest_priority_count||0)+" highest-priority placement(s)";
+      li.append(name,count);list.appendChild(li);
+    });
+    if(!list.children.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No published eligible experiments for this contest.";section.appendChild(empty);}
+    else section.appendChild(list);
+    root.appendChild(section);
+  });
+}
+async function submitMainEventRanking(contestId,card,button){
+  if(!currentSession?.access_token){setMainEventVotingStatus("Sign in before submitting your ranking.","error");return;}
+  const selects=Array.from(card.querySelectorAll("select[data-rank-select]"));
+  const rankings=selects.map(select=>({experiment_id:select.dataset.experimentId,rank_position:Number(select.value)}));
+  const positions=rankings.map(item=>item.rank_position);
+  if(!rankings.length||rankings.some(item=>!Number.isInteger(item.rank_position)||item.rank_position<1)||
+    new Set(positions).size!==rankings.length||!Array.from({length:rankings.length},(_,i)=>i+1).every(position=>positions.includes(position))){
+    setMainEventVotingStatus("Choose a unique priority position for every experiment before submitting.","error");return;
+  }
+  button.disabled=true;button.textContent="Submitting ranking…";setMainEventVotingStatus("Submitting your complete ranking securely…");
+  try{
+    const {data,error:sessionError}=await supabaseClient.auth.getSession();
+    if(sessionError)throw sessionError;
+    currentSession=data.session;
+    if(!currentSession?.access_token)throw new Error("Your session has expired. Sign in again.");
+    const response=await fetch(MAIN_EVENT_VOTING_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+currentSession.access_token},body:JSON.stringify({contest_id:contestId,rankings})});
+    const result=await response.json();
+    if(!response.ok||result.ok!==true)throw new Error(result.error||"Your ranking could not be submitted.");
+    setMainEventVotingStatus(result.message||"Your complete ranking was recorded.","success");
+    await loadMainEventVoting();
+    setMainEventVotingStatus("Your complete ranking has been recorded and verified. It cannot be changed or withdrawn.","success");
+  }catch(error){
+    button.disabled=false;button.textContent="Try submitting ranking again";
+    setMainEventVotingStatus(error.message||"Your ranking could not be submitted.","error");
+  }
+}
+
+/* =========================================================
+   VERIFIED SITE STATISTICS — SEPARATE SUPPORT FEATURE
+   ========================================================= */
+async function loadSiteStatistics(){
+  const status=document.getElementById("siteStatisticsStatus");
+  const fields={
+    game_visits:"statGameVisits",
+    registered_players:"statRegisteredPlayers",
+    voters:"statVoters",
+    ranked_ballots:"statRankedBallots",
+    ranking_choices:"statRankedChoices"
+  };
+  const setUnavailable=()=>{
+    Object.values(fields).forEach(id=>{
+      const node=document.getElementById(id);
+      if(node)node.textContent="Unavailable";
+    });
+  };
+  try{
+    const response=await fetch(SITE_STATISTICS_URL,{
+      method:"GET",
+      headers:{"apikey":SUPABASE_PUBLISHABLE_KEY},
+      cache:"no-store"
+    });
+    let result;
+    try{result=await response.json();}
+    catch{throw new Error("The statistics service returned an invalid response.");}
+    if(!response.ok||result.ok!==true||!result.statistics){
+      throw new Error(result.error||"Verified statistics could not be loaded.");
+    }
+    Object.entries(fields).forEach(([key,id])=>{
+      const node=document.getElementById(id);
+      if(node)node.textContent=Number(result.statistics[key]||0).toLocaleString();
+    });
+    if(status){
+      const generated=result.generated_at?new Date(result.generated_at):null;
+      status.textContent="Verified database totals"+(generated&&!Number.isNaN(generated.getTime())?" · Updated "+generated.toLocaleString():"")+".";
+    }
+  }catch(error){
+    setUnavailable();
+    if(status)status.textContent="Verified site statistics are temporarily unavailable. No estimated totals are displayed.";
+    console.error("Site statistics could not be loaded:",error instanceof Error?error.message:"Unknown error");
+  }
+}
+
+/* =========================================================
+   ACCOUNT PANEL MANAGEMENT — PRESERVED
+   ========================================================= */
+
+function showAccountPanel(panelId) {
+  const panelIds = [
+    "accountChoices",
+    "loginPanel",
+    "signupPanel",
+    "minigamePanel",
+    "credentialsPanel",
+    "recoveryMenu",
+    "recoverPasswordPanel",
+    "recoverUsernamePanel",
+    "recoverAccountIdPanel",
+    "loggedInPanel"
+  ];
+
+  panelIds.forEach(id => {
+    const panel = document.getElementById(id);
+    if (panel) panel.classList.add("hidden");
+  });
+
+  const selectedPanel = document.getElementById(panelId);
+  if (selectedPanel) selectedPanel.classList.remove("hidden");
+}
+
+function showMessage(message,type="info") {
+  const element = document.getElementById("accountMessage");
+  if (!element) return;
+
+  element.textContent = message;
+  element.className = "message show " + type;
+}
+
+function clearMessage() {
+  const element = document.getElementById("accountMessage");
+  if (!element) return;
+
+  element.textContent = "";
+  element.className = "message";
+}
+
+/* =========================================================
+   ACCOUNT DASHBOARD — PRESERVED
+   ========================================================= */
+
+function showDashboardSection(sectionName) {
+  const sectionIds = [
+    "overview","profile","security","password","session"
+  ];
+
+  if (!sectionIds.includes(sectionName)) return;
+
+  sectionIds.forEach(name => {
+    const section = document.getElementById(
+      "dashboard" +
+      name.charAt(0).toUpperCase() +
+      name.slice(1)
+    );
+
+    if (section) {
+      section.classList.toggle("active",name === sectionName);
+    }
+  });
+
+  document.querySelectorAll("#dashboardNavigation button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.dashboardSection === sectionName
+    );
+  });
+}
+function formatDashboardDate(timestamp) {
+  if (!timestamp) return "Not available";
+
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return "Not available";
+
+  return date.toLocaleString();
+}
+
+function refreshAccountDashboard() {
+  if (!currentSession || !currentSession.user) return;
+
+  const user = currentSession.user;
+
+  const username =
+    currentUsername ||
+    user.user_metadata?.username ||
+    "Player";
+
+  const setText = (id,value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
+
+  setText("dashboardWelcome","Welcome, " + username + "!");
+  setText("dashboardOverviewUsername",username);
+  setText("dashboardProfileUsername",username);
+  setText("dashboardProfileUserId",user.id || "Not available");
+  setText("dashboardCreatedAt",formatDashboardDate(user.created_at));
+
+  setText(
+    "dashboardOverviewAccountId",
+    "Active login factor; stored status not independently verified"
+  );
+
+  setText(
+    "dashboardOverviewRecovery",
+    "Not exposed; backend status unavailable"
+  );
+
+  setText("dashboardSecurityAccountId","Not reported by backend");
+  setText("dashboardSecurityRecovery","Not reported by backend");
+  setText("dashboardSessionStatus","Authenticated");
+
+  setText(
+    "dashboardSessionExpiration",
+    currentSession.expires_at
+      ? formatDashboardDate(currentSession.expires_at * 1000)
+      : "Not provided"
+  );
+
+  showDashboardSection("overview");
+}
+
+/* =========================================================
+   EDGE FUNCTION REQUEST — PRESERVED
+   ========================================================= */
+
+async function authRequest(payload) {
+  const response = await fetch(ACCOUNT_AUTH_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_PUBLISHABLE_KEY,
+      "Authorization":"Bearer " + SUPABASE_PUBLISHABLE_KEY
+    },
+    body:JSON.stringify(payload)
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("The authentication server returned an invalid response.");
+  }
+
+  if (!response.ok || data.ok !== true) {
+    throw new Error(data.error || "The authentication request failed.");
+  }
+
+  return data;
+}
+
+/* =========================================================
+   SESSION MANAGEMENT — PRESERVED
+   ========================================================= */
+
+let currentSession = null;
+let currentUsername = null;
+
+async function applySession(session) {
+  if (!session ||
+      !session.access_token ||
+      !session.refresh_token) {
+    return false;
+  }
+
+  const {data,error} = await supabaseClient.auth.setSession({
+    access_token:session.access_token,
+    refresh_token:session.refresh_token
+  });
+
+  if (error) throw error;
+
+  currentSession = data.session;
+
+  currentUsername =
+    session.user?.username ||
+    data.session?.user?.user_metadata?.username ||
+    "Player";
+
+  updateLoggedInUI();
+  await loadMainEventVoting();
+  await loadConceptMakingSubmissionData();
+  return true;
+}
+
+function updateLoggedInUI() {
+  const accountStatus = document.getElementById("accountStatus");
+
+  if (accountStatus) {
+    accountStatus.textContent = "You are logged in.";
+  }
+
+  const usernameElement =
+    document.getElementById("loggedInUsername");
+
+  if (usernameElement) {
+    usernameElement.textContent =
+      "Username: " + (currentUsername || "Player");
+  }
+
+  refreshAccountDashboard();
+  showAccountPanel("loggedInPanel");
+}
+
+async function checkExistingSession() {
+  try {
+    const {data,error} = await supabaseClient.auth.getSession();
+    if (error) throw error;
+
+    currentSession = data.session;
+
+    if (currentSession) {
+      currentUsername =
+        currentSession.user?.user_metadata?.username ||
+        "Player";
+
+      updateLoggedInUI();
+    } else {
+      document.getElementById("accountStatus").textContent =
+        "You are not logged in.";
+
+      showAccountPanel("accountChoices");
+    }
+  } catch (error) {
+    document.getElementById("accountStatus").textContent =
+      "No active account session.";
+
+    showAccountPanel("accountChoices");
+  }
+}
+
+/* =========================================================
+   SIGNUP AND ACCOUNT ID MINIGAME — PRESERVED
+   ========================================================= */
+
+let signupCredentials = null;
+let activeChallengeToken = null;
+let recoveryChallengeMode = false;
+let pendingRecoveryCode = null;
+
+async function beginSignup() {
+  clearMessage();
+  signupCredentials = null;
+  activeChallengeToken = null;
+  recoveryChallengeMode = false;
+  showAccountPanel("signupPanel");
+}
+
+document.getElementById("signupForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  clearMessage();
+
+  const username =
+    document.getElementById("signupUsername").value.trim();
+
+  const password =
+    document.getElementById("signupPassword").value;
+
+  const confirmation =
+    document.getElementById("signupPasswordConfirm").value;
+
+  if (password !== confirmation) {
+    showMessage("The passwords do not match.","error");
+    return;
+  }
+
+  if (password.length < 10 || password.length > 128) {
+    showMessage("Password must contain 10–128 characters.","error");
+    return;
+  }
+
+  signupCredentials = {username,password};
+  await startAccountIdGame(false);
+});
+
+async function startAccountIdGame(isRecovery) {
+  clearMessage();
+
+  try {
+    const result = await authRequest({
+      action:"start-account-id-game"
+    });
+
+    activeChallengeToken = result.challengeToken;
+    recoveryChallengeMode = isRecovery;
+
+    if (!Array.isArray(result.words) || result.words.length !== 5) {
+      throw new Error("The server did not provide five minigame words.");
+    }
+
+    const container = document.getElementById("minigameWords");
+    container.innerHTML = "";
+
+    result.words.forEach((word,index) => {
+      const item = document.createElement("div");
+      item.className = "small-card";
+      item.textContent = (index + 1) + ". " + word;
+      container.appendChild(item);
+    });
+
+    document.getElementById("minigameAnswers").value = "";
+    showAccountPanel("minigamePanel");
+
+    showMessage(
+      "Your minigame challenge is ready. It expires in 10 minutes.",
+      "info"
+    );
+  } catch (error) {
+    showMessage(error.message,"error");
+  }
+}
+
+document.getElementById("minigameForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  clearMessage();
+  clearMessage();
+
+  if (!activeChallengeToken) {
+    showMessage("Start a new minigame challenge first.","error");
+    return;
+  }
+
+  const rawAnswers =
+    document.getElementById("minigameAnswers").value;
+
+  const answers = rawAnswers
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g,"")
+    .match(/[A-Z][0-9]/g) || [];
+
+  if (answers.length !== 5) {
+    showMessage(
+      "Enter exactly five letter-number pairs, such as A0B1C2D3E4.",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    await authRequest({
+      action:"complete-account-id-game",
+      challengeToken:activeChallengeToken,
+      answers
+    });
+
+    if (recoveryChallengeMode) {
+      await replaceAccountId();
+    } else {
+      await completeSignup();
+    }
+  } catch (error) {
+    showMessage(error.message,"error");
+  }
+});
+
+async function completeSignup() {
+  try {
+    const result = await authRequest({
+      action:"signup",
+      username:signupCredentials.username,
+      password:signupCredentials.password,
+      challengeToken:activeChallengeToken
+    });
+
+    activeChallengeToken = null;
+    signupCredentials = null;
+
+    const accountId = String(result.accountId || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g,"");
+
+    const recoveryCode = String(result.recoveryCode || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g,"");
+
+    if (!/^(?:[A-Z][0-9]){5}$/.test(accountId)) {
+      throw new Error(
+        "Registration succeeded, but the server did not return a valid five-pair Account ID. Please contact the site administrator before leaving this page."
+      );
+    }
+
+    if (!/^(?:[A-Z][0-9]){6}$/.test(recoveryCode)) {
+      throw new Error(
+        "Registration succeeded, but the server did not return a valid six-pair recovery code. Please contact the site administrator before leaving this page."
+      );
+    }
+
+    if (result.session) {
+      try {
+        await applySession(result.session);
+      } catch (sessionError) {
+        console.warn("Automatic login was unavailable:",sessionError);
+      }
+    }
+
+    displayNewCredentials({
+      accountId,
+      recoveryCode,
+      explanation:
+        "Registration completed. Save both credentials somewhere private. Your recovery code is needed for account recovery."
+    });
+
+  } catch (error) {
+    showMessage(error.message,"error");
+  }
+}
+
+/* =========================================================
+   DISPLAY NEW OR REPLACEMENT CREDENTIALS — PRESERVED
+   ========================================================= */
+
+function displayNewCredentials({
+  accountId=null,
+  recoveryCode,
+  explanation
+}) {
+  const accountArea =
+    document.getElementById("newAccountIdArea");
+
+  if (accountId) {
+    accountArea.classList.remove("hidden");
+    document.getElementById("newAccountIdDisplay").value = accountId;
+  } else {
+    accountArea.classList.add("hidden");
+    document.getElementById("newAccountIdDisplay").value = "";
+  }
+
+  document.getElementById("newRecoveryCodeDisplay").value =
+    recoveryCode || "";
+
+  document.getElementById("credentialExplanation").textContent =
+    explanation || "";
+
+  showAccountPanel("credentialsPanel");
+}
+
+function copyCredential(inputId) {
+  const input = document.getElementById(inputId);
+
+  if (!input || !input.value) {
+    showMessage("There is no credential in this field.","error");
+    return;
+  }
+
+  navigator.clipboard.writeText(input.value)
+    .then(() => showMessage("Copied to clipboard.","success"))
+    .catch(() => showMessage(
+      "Copy failed. Select and copy the value manually.",
+      "error"
+    ));
+}
+
+function finishCredentialDisplay() {
+  document.getElementById("newAccountIdDisplay").value = "";
+  document.getElementById("newRecoveryCodeDisplay").value = "";
+
+  if (currentSession) {
+    updateLoggedInUI();
+  } else {
+    showAccountPanel("loginPanel");
+  }
+
+  showMessage(
+    "Your credentials were displayed. Make sure you saved your recovery code.",
+    "success"
+  );
+}
+
+/* =========================================================
+   LOGIN — PRESERVED
+   ========================================================= */
+
+document.getElementById("loginForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  clearMessage();
+
+  const username =
+    document.getElementById("loginUsername").value.trim();
+
+  const password =
+    document.getElementById("loginPassword").value;
+
+  const accountId =
+    document.getElementById("loginAccountId").value
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g,"");
+
+  try {
+    const result = await authRequest({
+      action:"login",
+      username,
+      password,
+      accountId
+    });
+
+    if (!result.session) {
+      throw new Error("Login succeeded but no session was returned.");
+    }
+
+    await applySession(result.session);
+    document.getElementById("loginForm").reset();
+
+    showMessage("Login successful.","success");
+  } catch (error) {
+    showMessage(error.message,"error");
+  }
+});
+
+/* =========================================================
+   PASSWORD RECOVERY — PRESERVED
+   ========================================================= */
+document.getElementById("recoverPasswordForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  clearMessage();
+
+  const recoveryCode =
+    document.getElementById("passwordRecoveryCode").value;
+
+  const newPassword =
+    document.getElementById("newPassword").value;
+
+  const confirmation =
+    document.getElementById("confirmNewPassword").value;
+
+  if (newPassword !== confirmation) {
+    showMessage("The new passwords do not match.","error");
+    return;
+  }
+
+  try {
+    const result = await authRequest({
+      action:"recover-password",
+      recoveryCode,
+      newPassword
+    });
+
+    document.getElementById("recoverPasswordForm").reset();
+
+    displayNewCredentials({
+      recoveryCode:result.replacementRecoveryCode,
+      explanation:
+        "Your password was updated. Your previous recovery code has been retired. Save this replacement recovery code."
+    });
+  } catch (error) {
+    showMessage(error.message,"error");
+  }
+});
+
+/* =========================================================
+   USERNAME RECOVERY — PRESERVED
+   ========================================================= */
+
+document.getElementById("recoverUsernameForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  clearMessage();
+
+  const recoveryCode =
+    document.getElementById("usernameRecoveryCode").value;
+
+  try {
+    const result = await authRequest({
+      action:"recover-username",
+      recoveryCode
+    });
+
+    document.getElementById("recoverUsernameForm").reset();
+
+    displayNewCredentials({
+      recoveryCode:result.replacementRecoveryCode,
+      explanation:
+        "Your recovered username is: " + result.username +
+        ". Your previous recovery code has been retired. Save this replacement recovery code."
+    });
+  } catch (error) {
+    showMessage(error.message,"error");
+  }
+});
+
+/* =========================================================
+   ACCOUNT ID RECOVERY — PRESERVED
+   ========================================================= */
+
+document.getElementById("recoverAccountIdForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  clearMessage();
+
+  pendingRecoveryCode =
+    document.getElementById("accountIdRecoveryCode").value;
+
+  await startAccountIdGame(true);
+});
+
+async function replaceAccountId() {
+  try {
+    const result = await authRequest({
+      action:"replace-account-id",
+      recoveryCode:pendingRecoveryCode,
+      challengeToken:activeChallengeToken
+    });
+
+    activeChallengeToken = null;
+    pendingRecoveryCode = null;
+
+    document.getElementById("recoverAccountIdForm").reset();
+
+    displayNewCredentials({
+      accountId:result.newAccountId,
+      recoveryCode:result.replacementRecoveryCode,
+      explanation:
+        "Your Account ID was replaced. Your previous Account ID and recovery code have been retired for 24 hours. Save both new credentials."
+    });
+  } catch (error) {
+    showMessage(error.message,"error");
+  }
+}
+
+/* =========================================================
+   LOGOUT — PRESERVED
+   ========================================================= */
+
+async function logout() {
+  try {
+    await supabaseClient.auth.signOut();
+  } catch (error) {
+    console.error("Logout error:",error);
+  }
+
+  currentSession = null;
+  currentUsername = null;
+
+  document.getElementById("accountStatus").textContent =
+    "You are not logged in.";
+
+  showAccountPanel("accountChoices");
+  await loadConceptMakingSubmissionData();
+
+  showMessage(
+    "You have been logged out of this browser session.",
+    "success"
+  );
+}
+
+/* =========================================================
+   COMPLETE WORD LIBRARY DISPLAY — PRESERVED
+   ========================================================= */
+
+function renderWordLibrary() {
+  const query =
+    (document.getElementById("wordSearch")?.value || "")
+      .trim()
+      .toLowerCase();
+
+  const grid = document.getElementById("wordLibraryGrid");
+  if (!grid) return;
+
+  grid.innerHTML = "";
+
+  const matchingPairs = PAIR_LIBRARY.filter(item =>
+    item.code.toLowerCase().includes(query) ||
+    item.word.toLowerCase().includes(query)
+  );
+
+  if (matchingPairs.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "muted";
+    emptyMessage.textContent =
+      "No matching letter-number pairs were found.";
+
+    grid.appendChild(emptyMessage);
+    return;
+  }
+
+  matchingPairs.forEach(item => {
+    const element = document.createElement("div");
+    element.className = "word-item";
+
+    const strong = document.createElement("strong");
+    strong.textContent = item.code.toUpperCase();
+
+    const text = document.createElement("span");
+    text.textContent = " - " + item.word;
+
+    element.append(strong,text);
+    grid.appendChild(element);
+  });
+}
+
+/* =========================================================
+   INITIALIZATION — PRESERVED + NEW HOME INITIALIZATION
+   ========================================================= */
+
+initializeNavigation();
+renderWordLibrary();
+initializeHomeSubsections();
+initializeExperimentsSection();
+initializeContestFramework();
+initializeConceptSubmissionSystem();
+checkExistingSession().then(async()=>{
+  await loadMainEventVoting();
+  await loadConceptMakingSubmissionData();
+});
+loadSiteStatistics();
+
+/*
+  PAIR_LIBRARY contains all 260 letter-number pairs.
+
+  The Home overview exposes functions for future backend
+  integration:
+
+  renderHomeExperiments(experiments)
+  updateHomeStatistics(statistics)
+  updateHomeMainEventStatistics(statistics)
+  setContests(contests)
+
+  setContests(records) accepts an array of published contest records.
+  Each record requires: id, title, type (main_event or concept_making),
+  status (upcoming, active, voting, completed, or archived), and
+  published:true. Optional fields: description, categories, rules,
+  startAt, endAt, votingStartAt, and votingEndAt.
+
+  These functions must receive verified server/database data
+  before displaying actual counts or published experiments.
+
+  Prompt 6 visit tracking requires the separately deployed
+  record-experiment-visit Edge Function. The browser sends only
+  an event ID, experiment ID, event type, and launch timestamp.
+  No account ID, username, email, or password is sent.
+*/</script>
+
+</body>
+</html>
